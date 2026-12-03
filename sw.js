@@ -2,7 +2,7 @@
 //
 // - A página vem da rede primeiro, para cada atualização chegar sozinha. Sem rede (ou se a rede
 //   demorar mais de 4 segundos), abre a cópia guardada da última vez.
-// - Manifesto e ícone SVG: a cópia guardada primeiro (os PNG já vão dentro da página e do manifesto).
+// - Manifesto e ícones SVG: a cópia guardada primeiro (os PNG já vão dentro da página e do manifesto).
 // - Letras do Google Fonts: guardadas na primeira vez que carregam, para o app ficar igual sem rede.
 // - Os seus dados NÃO passam por aqui: ficam no armazenamento do navegador (localStorage), como antes.
 //
@@ -14,7 +14,7 @@ const CAIXA_LETRAS = "estoque-letras";
 const ESPERA_DA_REDE_MS = 4000;
 const LETRAS = ["https://fonts.googleapis.com", "https://fonts.gstatic.com"];
 
-const ARQUIVOS = ["./", "manifest.webmanifest", "icones/icone.svg"]; // os ícones PNG vão dentro da página e do manifesto
+const ARQUIVOS = ["./", "manifest.webmanifest", "icones/icone.svg", "icones/icone-mascara.svg"]; // os PNG vão dentro da página e do manifesto
 
 self.addEventListener("install", (evento) => {
   evento.waitUntil(
@@ -72,7 +72,7 @@ async function pagina(pedido) {
   return daRede; // rede lenta e nenhuma cópia: espera a rede (ou devolve o erro dela)
 }
 
-/** Manifesto e ícone SVG: a cópia guardada primeiro; o que faltar vem da rede e é guardado. */
+/** Manifesto e ícones SVG: a cópia guardada primeiro; o que faltar vem da rede e é guardado. */
 async function doApp(pedido, chave) {
   const caixa = await caches.open(CAIXA_APP);
   const guardada = await caixa.match(chave);

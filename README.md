@@ -69,5 +69,6 @@ usar **Importar dados**.
 - `index.html`: o app inteiro (os ícones PNG vão dentro dele e do manifesto, em base64)
 - `manifest.webmanifest`: nome, ícones e cores do app instalado
 - `sw.js`: guarda o app no aparelho para abrir sem internet (os dados não passam por ele)
-- `icones/icone.svg`: o ícone em vetor
+- `icones/icone.svg`, `icones/icone-mascara.svg`: o ícone em vetor (o segundo, com margem, para o
+  Android recortar em círculo)
 - `dados-exemplo.json`, `dados-modelo.json`: o exemplo e a forma vazia
