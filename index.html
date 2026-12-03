@@ -161,10 +161,13 @@ table.vtab{min-width:0}
 .vtab .vvend{display:block;margin-top:3px;font-size:12px;color:var(--accent);font-weight:500;white-space:nowrap}
 .vtab .vvend:empty{display:none}
 .vtab .vvend.neg{color:var(--no);font-weight:600}
+.link{border:0;background:none;color:var(--muted);font:12px/1.4 "IBM Plex Sans",system-ui,sans-serif;text-decoration:underline;cursor:pointer;opacity:.75;padding:4px 6px}
+footer .zerar{margin:16px 0 0;text-align:center}
+.grid2{align-items:end}
 footer .dados{margin-top:12px;justify-content:center;flex-wrap:wrap}
 </style>
 <div id="root"></div>
-<script type="application/json" id="state">{"v":2,"rev":0,"atualizado":"25/11/2026","taxaLoja":0.3,"cfg":{"titulo":"Estoque Geleias e Granolas","local":"Exemplo com dados inventados · revenda Rita","dono":"Rita","parceiro":"Tomás","rodape":"Dados de exemplo, todos inventados. Troque pelos seus em Importar dados.","chave":"exemplo"},"linhas":{"geleia":{"nome":"Geleia","desc":"pote de vidro, frutas da roça","peso":"240 g","custo":9,"adesivo":0.5,"vista":13,"consig":14,"consumidor":20,"compra":0,"cota":2,"validade":"2027-04-30"},"granola":{"nome":"Granola","desc":"pacote kraft","peso":"300 g","custo":11,"adesivo":0,"vista":15,"consig":16,"consumidor":24,"compra":0,"cota":1,"validade":null}},"itens":[{"k":"gam","linha":"geleia","nome":"Amora","curto":"amora","rot":"amora"},{"k":"ggo","linha":"geleia","nome":"Goiaba","curto":"goiaba","rot":"goiaba"},{"k":"gtr","linha":"granola","nome":"Tradicional","curto":"tradicional","rot":"tradicional"}],"lojas":[{"id":"emporio","nome":"Empório da Ponte","termos":"loja fica com 30% da prateleira","preco":{"geleia":{"rec":14,"prat":20},"granola":{"rec":16,"prat":24}}},{"id":"praca","nome":"Mercadinho da Praça","termos":"paga no fim do mês","preco":{"geleia":{"rec":13.5,"prat":19,"aprox":true}}},{"id":"sereno","nome":"Café Sereno","termos":"","preco":{}}],"mov":[{"id":"x01","d":"2026-11-03","t":"dia","txt":"Chegada da primeira remessa"},{"id":"x02","d":"2026-11-03","t":"entrada","it":{"gam":12,"ggo":12,"gtr":10}},{"id":"x03","d":"2026-11-05","t":"entrega","loja":"emporio","it":{"gam":4,"ggo":4,"gtr":4},"rep":false},{"id":"x04","d":"2026-11-05","t":"entrega","loja":"praca","it":{"gam":3,"ggo":3},"rep":false},{"id":"x05","d":"2026-11-06","t":"cortesia","it":{"ggo":1}},{"id":"x06","d":"2026-11-08","t":"amostra","it":{"gtr":1},"v":11},{"id":"x07","d":"2026-11-10","t":"nota","loja":"sereno","st":"voltar","txt":"dono volta de viagem dia 20"},{"id":"x08","d":"2026-11-10","t":"nota","pend":true,"txt":"levar etiqueta nova da granola"},{"id":"x09","d":"2026-11-19","t":"dia","txt":"Vistoria nas lojas"},{"id":"x10","d":"2026-11-19","t":"venda","loja":"emporio","it":{"gam":2,"ggo":1},"pu":{"geleia":14},"v":42,"cont":true},{"id":"x11","d":"2026-11-19","t":"venda","loja":"emporio","it":{"gtr":1},"pu":{"granola":16},"v":16,"cont":true},{"id":"x12","d":"2026-11-19","t":"venda","loja":"praca","it":{"gam":1,"ggo":2},"pu":{"geleia":13.5},"v":40.5,"cont":true},{"id":"x13","d":"2026-11-19","t":"pagamento","loja":"emporio","v":42},{"id":"x14","d":"2026-11-22","t":"direta","it":{"gam":1},"v":20},{"id":"x15","d":"2026-11-25","t":"repasse","v":40}]}</script>
+<script type="application/json" id="state">{"v":2,"rev":0,"atualizado":"25/11/2026","taxaLoja":0.3,"cfg":{"titulo":"Estoque Geleias e Granolas","local":"Exemplo com dados inventados · revenda Rita","dono":"Rita","parceiro":"Tomás","rodape":"Dados de exemplo, todos inventados. Para começar do zero com os seus, use “zerar o app”, aqui embaixo.","chave":"exemplo"},"linhas":{"geleia":{"nome":"Geleia","desc":"pote de vidro, frutas da roça","peso":"240 g","custo":9,"adesivo":0.5,"vista":13,"consig":14,"consumidor":20,"compra":0,"cota":2,"validade":"2027-04-30"},"granola":{"nome":"Granola","desc":"pacote kraft","peso":"300 g","custo":11,"adesivo":0,"vista":15,"consig":16,"consumidor":24,"compra":0,"cota":1,"validade":null}},"itens":[{"k":"gam","linha":"geleia","nome":"Amora","curto":"amora","rot":"amora"},{"k":"ggo","linha":"geleia","nome":"Goiaba","curto":"goiaba","rot":"goiaba"},{"k":"gtr","linha":"granola","nome":"Tradicional","curto":"tradicional","rot":"tradicional"}],"lojas":[{"id":"emporio","nome":"Empório da Ponte","termos":"loja fica com 30% da prateleira","preco":{"geleia":{"rec":14,"prat":20},"granola":{"rec":16,"prat":24}}},{"id":"praca","nome":"Mercadinho da Praça","termos":"paga no fim do mês","preco":{"geleia":{"rec":13.5,"prat":19,"aprox":true}}},{"id":"sereno","nome":"Café Sereno","termos":"","preco":{}}],"mov":[{"id":"x01","d":"2026-11-03","t":"dia","txt":"Chegada da primeira remessa"},{"id":"x02","d":"2026-11-03","t":"entrada","it":{"gam":12,"ggo":12,"gtr":10}},{"id":"x03","d":"2026-11-05","t":"entrega","loja":"emporio","it":{"gam":4,"ggo":4,"gtr":4},"rep":false},{"id":"x04","d":"2026-11-05","t":"entrega","loja":"praca","it":{"gam":3,"ggo":3},"rep":false},{"id":"x05","d":"2026-11-06","t":"cortesia","it":{"ggo":1}},{"id":"x06","d":"2026-11-08","t":"amostra","it":{"gtr":1},"v":11},{"id":"x07","d":"2026-11-10","t":"nota","loja":"sereno","st":"voltar","txt":"dono volta de viagem dia 20"},{"id":"x08","d":"2026-11-10","t":"nota","pend":true,"txt":"levar etiqueta nova da granola"},{"id":"x09","d":"2026-11-19","t":"dia","txt":"Vistoria nas lojas"},{"id":"x10","d":"2026-11-19","t":"venda","loja":"emporio","it":{"gam":2,"ggo":1},"pu":{"geleia":14},"v":42,"cont":true},{"id":"x11","d":"2026-11-19","t":"venda","loja":"emporio","it":{"gtr":1},"pu":{"granola":16},"v":16,"cont":true},{"id":"x12","d":"2026-11-19","t":"venda","loja":"praca","it":{"gam":1,"ggo":2},"pu":{"geleia":13.5},"v":40.5,"cont":true},{"id":"x13","d":"2026-11-19","t":"pagamento","loja":"emporio","v":42},{"id":"x14","d":"2026-11-22","t":"direta","it":{"gam":1},"v":20},{"id":"x15","d":"2026-11-25","t":"repasse","v":40}]}</script>
 <script id="app">
 (() => {
 "use strict";
@@ -412,7 +415,7 @@ const LS_DADOS = CHAVE + ":dados";
 try { const g = JSON.parse(localStorage.getItem(LS_DADOS) || "null"); if (g && Array.isArray(g.mov) && (g.rev || 0) >= (S.rev || 0)) S = g; } catch (e) {}
 S.cfg = Object.assign({titulo:"Estoque", local:"", dono:"Eu", parceiro:"Fornecedor", rodape:"", chave:"padrao"}, S.cfg || {});
 S.taxaLoja = S.taxaLoja || 0; S.linhas = S.linhas || {}; S.itens = S.itens || []; S.lojas = S.lojas || []; S.mov = S.mov || [];
-const quem = () => S.cfg.dono, parc = () => S.cfg.parceiro;
+const quem = () => S.cfg.dono || "Eu", parc = () => S.cfg.parceiro || "Fornecedor";
 document.title = S.cfg.titulo;
 const root = document.getElementById("root");
 const SK = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n';
@@ -494,7 +497,7 @@ function vistoriaHtml(C){
   const casa = {}; for (const k of C.K) if (C.it.casa[k] > 0) casa[k] = C.it.casa[k];
   const voltar = [...C.lojas.values()].filter(x => x.status === "voltar");
   return '<section class="vist"><div class="head"><h2>Roteiro da vistoria</h2><span class="chip">' + (ult ? "última vistoria " + dCurto(ult) : "primeira vistoria") + "</span></div>" +
-    '<p class="note">Deveria haver <b class="num">' + totDev + "</b> chocolates em " + ativas.length + " lojas. Em casa para repor: " + (E.qtdTxt(S, casa) || "nada") + ".</p>" +
+    '<p class="note">Deveria haver <b class="num">' + totDev + "</b> unidades em " + ativas.length + " lojas. Em casa para repor: " + (E.qtdTxt(S, casa) || "nada") + ".</p>" +
     '<p class="note vown">Conte a prateleira de cada loja e anote quanto repôs. Deixe em branco o que não conferir. Ao enviar, as vendas saem da contagem e este roteiro vira o da próxima vistoria.</p>' +
     '<div class="vcards">' + cards + "</div>" +
     '<div class="vres" id="vist-total" aria-live="polite">' + totalVistHtml(C.aReceber, 0, 0) + "</div>" +
@@ -529,7 +532,8 @@ function render(){
   const mercados = '<div class="status">' +
     grupo("Com produto", "ok", ativas, x => x.termos) +
     grupo("Voltar", "warn", lv.filter(x => x.status === "voltar"), x => x.statusObs) +
-    grupo("Não aceitaram", "no", lv.filter(x => x.status === "negativa"), x => x.statusObs) + pendHtml + "</div>";
+    grupo("Não aceitaram", "no", lv.filter(x => x.status === "negativa"), x => x.statusObs) +
+    (lv.some(x => x.status === "contato") ? grupo("A visitar", "", lv.filter(x => x.status === "contato"), x => x.termos) : "") + pendHtml + "</div>";
 
   // produto nas lojas
   const linhasLoja = [];
@@ -654,7 +658,7 @@ function render(){
     '<section id="sec-relatorio"><div class="head"><h2>Relatório</h2><span class="chip">dia a dia</span></div><div class="report">' + rel + "</div></section>" +
     '</div><div class="aba" id="aba-vistoria" role="tabpanel" hidden>' + vistoriaHtml(C) + "</div>" +
     "<footer>" + esc(S.cfg.rodape || "Painel mantido por " + quem() + ".") +
-    '<div class="btns dados"><button type="button" class="btn sec" data-dados="html">Baixar cópia (HTML)</button><button type="button" class="btn sec" data-dados="json">Exportar dados (JSON)</button><button type="button" class="btn sec" data-dados="importar">Importar dados (JSON)</button><input type="file" id="dados-arq" accept=".json,application/json" hidden></div>' +
+    '<div class="btns dados"><button type="button" class="btn sec" data-dados="html">Baixar cópia (HTML)</button><button type="button" class="btn sec" data-dados="json">Exportar dados (JSON)</button><button type="button" class="btn sec" data-dados="importar">Importar dados (JSON)</button><input type="file" id="dados-arq" accept=".json,application/json" hidden></div><p class="zerar"><button type="button" class="link" data-dados="zerar">zerar o app</button></p>' +
     "</footer></div>";
   return C;
 }
@@ -678,10 +682,10 @@ const proj = () => E.calc(Object.assign({}, S, {mov:S.mov.concat(drafts)}));
 const strip = h => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
 const novaVazia = () => { const n = {nome:"", termos:""}; for (const l of LIN){ n["rec_" + l] = ""; n["prat_" + l] = ""; } return n; };
-const TIPOS = [["conf", "Conferi uma loja"], ["entrega", "Repus / entreguei"], ["pagamento", "Loja pagou"], ["consumo", "Comi / comprei"], ["nota", "Nota"], ["mais", "Mais…"]];
+const TIPOS = [["conf", "Conferi uma loja"], ["entrega", "Repus / entreguei"], ["pagamento", "Loja pagou"], ["consumo", "Comi / comprei"], ["nota", "Nota"], ["mais", "Mais…"], ["cad", "Cadastros"]];
 const MAIS = [["amostra", "Amostra para lojista"], ["entrada", "Chegou mercadoria de " + parc()], ["direta", "Venda direta"], ["repasse", "Paguei " + parc()], ["ajuste", "Ajuste de estoque"], ["preco", "Mudar preço numa loja"], ["dia", "Título do dia"]];
-const F = {tipo:"conf", sub:"amostra", loja:null, linha:null, modo:"cont", q:{}, v:"", txt:"", pend:false, st:"", porJean:true, rec:"", prat:"", nova:novaVazia()};
-let dlg, fab, erro = "", aviso = "", avisar = true, podeJulius = "…", salvando = false, copiaTxt = "", montado = false;
+const F = {cad:"produto", c:{}, tipo:"conf", sub:"amostra", loja:null, linha:null, modo:"cont", q:{}, v:"", txt:"", pend:false, st:"", porJean:true, rec:"", prat:"", nova:novaVazia()};
+let dlg, fab, erro = "", aviso = "", avisar = true, podeJulius = "…", salvando = false, copiaTxt = "", montado = false, abrirApp = null;
 
 function docFor(st){
   const css = document.getElementById("css").textContent;
@@ -745,6 +749,8 @@ function formHtml(){
     h += '<div class="fld"><span class="lbl">Nota</span><textarea id="f-txt" placeholder="ex.: vendeu pouco; voltar sexta">' + esc(F.txt) + "</textarea></div>";
     h += '<label class="chk"><input type="checkbox" id="f-pend"' + (F.pend ? " checked" : "") + "> É uma pendência (algo a fazer)</label>";
     if (F.loja) h += '<div class="fld"><span class="lbl">Situação da loja</span><select id="f-st"><option value="">manter</option><option value="voltar"' + (F.st === "voltar" ? " selected" : "") + '>voltar depois</option><option value="negativa"' + (F.st === "negativa" ? " selected" : "") + '>não aceitou</option><option value="ativa"' + (F.st === "ativa" ? " selected" : "") + ">com produto</option></select></div>";
+  } else if (T === "cad"){
+    h += cadHtml();
   } else {
     h += '<div class="fld"><span class="lbl">O quê</span><select id="f-sub">' + MAIS.map(([k, t]) => '<option value="' + k + '"' + (F.sub === k ? " selected" : "") + ">" + esc(t) + "</option>").join("") + "</select></div>";
     if (T === "amostra"){ h += qtdTodos(Cp, true) + '<label class="chk"><input type="checkbox" id="f-jean"' + (F.porJean ? " checked" : "") + "> Por conta de " + esc(quem()) + " (pelo custo)</label>"; }
@@ -857,7 +863,7 @@ function buildEvents(){
 
 function resetForm(keepTipo){
   const t = F.tipo, s = F.sub;
-  Object.assign(F, {loja:null, linha:null, modo:"cont", q:{}, v:"", txt:"", pend:false, st:"", porJean:true, rec:"", prat:"", nova:novaVazia()});
+  Object.assign(F, {c:{}, loja:null, linha:null, modo:"cont", q:{}, v:"", txt:"", pend:false, st:"", porJean:true, rec:"", prat:"", nova:novaVazia()});
   if (keepTipo){ F.tipo = t; F.sub = s; }
 }
 
@@ -872,7 +878,8 @@ function drawApp(manter){
     '<div class="seg" role="group" aria-label="Tipo">' + TIPOS.map(([k, t]) => '<button type="button" data-tipo="' + k + '" aria-pressed="' + (F.tipo === k) + '">' + t + "</button>").join("") + "</div>" +
     formHtml() +
     (erro ? '<p class="err" role="alert">' + esc(erro) + "</p>" : "") +
-    '<div class="btns"><button type="button" class="btn sec" data-act="add">Adicionar à lista</button></div>' +
+    (tipoAtual() === "cad" ? '<div class="btns"><button type="button" class="btn" data-act="cad">Salvar cadastro</button></div><p class="msg">O cadastro é salvo na hora, sem passar pela lista.</p>'
+      : '<div class="btns"><button type="button" class="btn sec" data-act="add">Adicionar à lista</button></div>') +
     '<hr class="divider">' +
     '<div class="fld"><span class="lbl">Lista para salvar (' + drafts.length + ")</span>" +
     (drafts.length ? '<ul class="draft">' + drafts.map((dr, i) => "<li><span>" + E.descreve(S, dr, Cp) + ' <small class="nc">' + dCurto(dr.d) + '</small></span><button type="button" data-rm="' + i + '" aria-label="Remover">×</button></li>').join("") + "</ul>" : '<p class="msg">Nada na lista ainda. Preencha acima e toque em “Adicionar à lista”.</p>') + "</div>" +
@@ -932,6 +939,7 @@ function lerCampos(){
   if (g("f-avisar")) avisar = g("f-avisar").checked;
   for (const k of Object.keys(F.nova)) if (g("nv-" + k)) F.nova[k] = g("nv-" + k).value;
   dlg.querySelectorAll("[data-q]").forEach(inp => { F.q[inp.dataset.q] = inp.value; });
+  dlg.querySelectorAll("[data-c]").forEach(inp => { F.c[inp.dataset.c] = inp.type === "checkbox" ? inp.checked : inp.value; });
 }
 
 function mountApp(){
@@ -950,6 +958,7 @@ function mountApp(){
     lerCampos(); drawApp();
   };
   fab.addEventListener("click", abrir);
+  abrirApp = abrir;
   root.addEventListener("click", ev => {
     const b = ev.target.closest("[data-feito]"); if (!b) return;
     drafts.push({id:novoId(), d:hojeISO(), t:"feito", ref:b.dataset.feito}); saveDrafts(); abrir();
@@ -959,7 +968,10 @@ function mountApp(){
     lerCampos();
     const ds = b.dataset;
     if (ds.act === "fechar"){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); return; }
-    if (ds.tipo){ F.tipo = ds.tipo; resetForm(true); erro = ""; }
+    if (ds.act === "cad"){ const r = salvarCadastro(); if (!r) return; erro = r; }
+    else if (ds.cad){ F.cad = ds.cad; F.c = {}; erro = ""; aviso = ""; }
+    else if (ds.cprod !== undefined){ F.c = {prod:ds.cprod}; erro = ""; aviso = ""; }
+    else if (ds.tipo){ F.tipo = ds.tipo; resetForm(true); erro = ""; aviso = ""; }
     else if (ds.loja !== undefined){ F.loja = ds.loja || null; F.linha = null; F.q = {}; F.v = ""; erro = ""; }
     else if (ds.linha){ F.linha = ds.linha; F.q = {}; erro = ""; }
     else if (ds.modo){ F.modo = ds.modo; F.q = {}; }
@@ -1157,6 +1169,103 @@ NS.artifact = {publish: async doc => {
 NS.diag = "local";
 mountApp(); drawApp();
 
+// ================= CADASTROS (produto e sabores, mercado, painel) =================
+const numTxt = v => v == null || v === "" ? "" : String(v).replace(".", ",");
+const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "");
+const hojeBR = () => { const t = new Date(), p = n => String(n).padStart(2, "0"); return p(t.getDate()) + "/" + p(t.getMonth() + 1) + "/" + t.getFullYear(); };
+function cadHtml(){
+  const CADS = [["produto", "Produto e sabores"], ["mercado", "Mercado novo"], ["painel", "Dados do painel"]];
+  const c = F.c;
+  const fi = (k, rot, o) => { o = o || {}; return '<div class="fld"><span class="lbl">' + rot + '</span><input type="' + (o.tipo || "text") + '"' + (o.dec ? ' inputmode="decimal"' : "") + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : "") + ' data-c="' + k + '" value="' + esc(c[k] == null ? "" : c[k]) + '"></div>'; };
+  const par = (a, b) => '<div class="grid2">' + a + b + "</div>";
+  let h = '<div class="fld"><span class="lbl">Cadastrar</span><div class="seg">' + CADS.map(([k, t]) => '<button type="button" data-cad="' + k + '" aria-pressed="' + (F.cad === k) + '">' + t + "</button>").join("") + "</div></div>";
+  if (!LIN.length) h += '<p class="msg">O app está vazio. Comece pelos dados do painel e depois cadastre os produtos.</p>';
+  if (F.cad === "painel"){
+    if (c.titulo == null) Object.assign(c, {titulo:S.cfg.titulo, local:S.cfg.local, dono:S.cfg.dono, parceiro:S.cfg.parceiro, rodape:S.cfg.rodape, taxa:numTxt(r2((S.taxaLoja || 0) * 100))});
+    h += fi("titulo", "Título do painel", {ph:"ex.: Estoque Geleias"}) + fi("local", "Linha pequena acima do título", {ph:"ex.: Feira da Vila · revenda"}) +
+      par(fi("dono", "Quem revende", {ph:"seu nome"}), fi("parceiro", "Quem fornece", {ph:"nome do produtor"})) +
+      fi("taxa", "Quanto da prateleira fica com a loja (%)", {dec:1, ph:"ex.: 30"}) + fi("rodape", "Texto do rodapé");
+  } else if (F.cad === "mercado"){
+    h += fi("nome", "Nome do mercado") + fi("termos", "Combinado com a loja", {ph:"ex.: paga no fim do mês"});
+    for (const l of LIN) h += par(fi("rec_" + l, esc(S.linhas[l].nome) + ": " + esc(quem()) + " recebe", {dec:1}), fi("prat_" + l, "Prateleira", {dec:1}));
+    h += '<p class="msg">O mercado fica em “A visitar” até a primeira entrega (Repus / entreguei).</p>';
+  } else {
+    const p = c.prod && S.linhas[c.prod] ? S.linhas[c.prod] : null;
+    if (c.nome == null){
+      if (p) Object.assign(c, {nome:p.nome, desc:p.desc, peso:p.peso, custo:numTxt(p.custo), adesivo:numTxt(p.adesivo), vista:numTxt(p.vista), consig:numTxt(p.consig), consumidor:numTxt(p.consumidor), cota:numTxt(p.cota), validade:p.validade || "", vconf:p.validade === null, sabores:itensDe(c.prod).filter(i => i.curto).map(i => i.nome).join(", ")});
+      else c.nome = "";
+    }
+    h += '<div class="fld"><span class="lbl">Produto</span><div class="seg">' + LIN.map(l => '<button type="button" data-cprod="' + l + '" aria-pressed="' + (c.prod === l) + '">' + esc(S.linhas[l].nome) + "</button>").join("") + '<button type="button" data-cprod="" aria-pressed="' + !p + '">+ produto novo</button></div></div>';
+    h += fi("nome", "Nome", {ph:"ex.: Geleia"}) + par(fi("desc", "Descrição", {ph:"ex.: pote de vidro"}), fi("peso", "Peso ou tamanho", {ph:"ex.: 240 g"})) +
+      par(fi("custo", "Custo (pago a " + esc(parc()) + ")", {dec:1}), fi("adesivo", "Adesivo ou embalagem", {dec:1})) +
+      par(fi("vista", "Mercado à vista", {dec:1}), fi("consig", "Mercado consignado", {dec:1})) +
+      par(fi("consumidor", "Preço ao consumidor", {dec:1}), fi("cota", "Cortesia (unidades para " + esc(quem()) + ")", {dec:1})) +
+      fi("validade", "Validade", {tipo:"date"}) +
+      '<label class="chk"><input type="checkbox" data-c="vconf"' + (c.vconf ? " checked" : "") + "> Validade a confirmar</label>" +
+      fi("sabores", "Sabores ou variações (separe por vírgula)", {ph:"ex.: amora, goiaba"}) +
+      (p ? '<p class="msg">Nomes novos viram sabores novos. Os sabores já cadastrados não são apagados aqui.</p>' : '<p class="msg">Depois de salvar, lance o estoque em Mais… › Chegou mercadoria.</p>');
+  }
+  return h;
+}
+function salvarCadastro(){
+  lerCampos();
+  const c = F.c, S2 = JSON.parse(JSON.stringify(S)), txt = k => String(c[k] == null ? "" : c[k]).trim();
+  const din = k => { const n = num(c[k]); return n > 0 ? r2(n) : 0; };
+  let abrir;
+  if (F.cad === "painel"){
+    Object.assign(S2.cfg, {titulo:txt("titulo") || "Estoque", local:txt("local"), dono:txt("dono"), parceiro:txt("parceiro"), rodape:txt("rodape")});
+    S2.taxaLoja = Math.min(1, r2(din("taxa") / 100));
+    abrir = {cad:LIN.length ? "painel" : "produto", aviso:"Dados do painel salvos." + (LIN.length ? "" : " Agora cadastre o primeiro produto.")};
+  } else if (F.cad === "mercado"){
+    const nome = txt("nome"); if (!nome) return "Dê um nome ao mercado.";
+    const usados = new Set(E.calc(S).lojas.keys()), b = slug(nome) || "loja";
+    let id = b; for (let i = 2; usados.has(id); i++) id = b + i;
+    const preco = {};
+    for (const l of LIN){ const rec = num(c["rec_" + l]), prat = num(c["prat_" + l]); if (rec > 0) preco[l] = {rec:r2(rec), prat:prat > 0 ? r2(prat) : null}; }
+    S2.lojas.push({id, nome, termos:txt("termos"), preco});
+    abrir = {cad:"mercado", aviso:"Mercado “" + nome + "” cadastrado."};
+  } else {
+    const nome = txt("nome"); if (!nome) return "Dê um nome ao produto.";
+    let id = c.prod && S2.linhas[c.prod] ? c.prod : null;
+    if (!id){ const b = slug(nome) || "produto"; id = b; for (let i = 2; S2.linhas[id]; i++) id = b + i; }
+    S2.linhas[id] = Object.assign(S2.linhas[id] || {compra:0}, {nome, desc:txt("desc"), peso:txt("peso"), custo:din("custo"), adesivo:din("adesivo"), vista:din("vista"), consig:din("consig"), consumidor:din("consumidor"), cota:Math.floor(din("cota")), validade:c.vconf ? null : txt("validade")});
+    const novoK = () => { const b = id.slice(0, 3); let i = 1; while (S2.itens.some(x => x.k === b + i)) i++; return b + i; };
+    const novos = txt("sabores").split(",").map(s => s.trim()).filter(s => s && !S2.itens.some(i => i.linha === id && i.nome.toLowerCase() === s.toLowerCase()));
+    // o item "único" (sem sabor) sai quando chegam sabores, se ainda não tiver movimento
+    if (novos.length) S2.itens = S2.itens.filter(i => !(i.linha === id && !i.curto && !S2.mov.some(e => e.it && e.it[i.k])));
+    for (const s of novos) S2.itens.push({k:novoK(), linha:id, nome:E.cap(s), curto:s.toLowerCase(), rot:s.toLowerCase()});
+    if (!S2.itens.some(i => i.linha === id)) S2.itens.push({k:novoK(), linha:id, nome, curto:"", rot:""});
+    abrir = {cad:"produto", aviso:"Produto “" + nome + "” salvo. Para lançar o estoque, use Mais… › Chegou mercadoria de " + parc() + "."};
+  }
+  S2.atualizado = hojeBR();
+  return gravar(S2, abrir);
+}
+// grava o estado neste navegador e recarrega; "abrir" reabre o Registrar nos cadastros
+function gravar(S2, abrir){
+  S2.rev = (S.rev || 0) + 1;
+  try { localStorage.setItem(LS_DADOS, JSON.stringify(S2)); } catch (e) { return "Não consegui guardar neste navegador."; }
+  try { if (abrir) sessionStorage.setItem(CHAVE + ":abrir", JSON.stringify(abrir)); } catch (e) {}
+  location.reload();
+  return null;
+}
+function zerar(){
+  if (!confirm("Zerar o app apaga todos os produtos, mercados e registros guardados neste navegador.\n\nAntes de apagar, vou baixar um backup (JSON). Continuar?")) return;
+  baixar(nomeArq() + "-backup.json", "application/json", JSON.stringify(S, null, 2));
+  const r = prompt("Backup baixado. Para apagar tudo, digite APAGAR:");
+  if (!r || r.trim().toUpperCase() !== "APAGAR"){ alert("Nada foi apagado."); return; }
+  try { localStorage.removeItem(LS); localStorage.removeItem(LS_VIST); } catch (e) {}
+  const vazio = {v:2, rev:0, atualizado:hojeBR(), taxaLoja:0, cfg:{titulo:"Estoque", local:"", dono:"", parceiro:"", rodape:"", chave:S.cfg.chave}, linhas:{}, itens:[], lojas:[], mov:[]};
+  const e = gravar(vazio, {cad:"painel", aviso:"App zerado (o backup foi baixado). Comece pelos dados do painel."});
+  if (e) alert(e);
+}
+// primeiro uso, ou volta de um cadastro: abre o Registrar nos cadastros
+(() => {
+  let a = null;
+  try { a = JSON.parse(sessionStorage.getItem(CHAVE + ":abrir") || "null"); sessionStorage.removeItem(CHAVE + ":abrir"); } catch (e) {}
+  if (!a && !LIN.length) a = {cad:S.cfg.dono ? "produto" : "painel"};
+  if (a && abrirApp){ F.tipo = "cad"; F.cad = a.cad || "produto"; F.c = {}; aviso = a.aviso || ""; abrirApp(); }
+})();
+
 function baixar(nome, tipo, conteudo){
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([conteudo], {type:tipo})); a.download = nome;
@@ -1169,6 +1278,7 @@ root.addEventListener("click", ev => {
   const a = b.dataset.dados;
   if (a === "html") baixar(nomeArq() + ".html", "text/html", docFor(S));
   else if (a === "json") baixar(nomeArq() + ".json", "application/json", JSON.stringify(S, null, 2));
+  else if (a === "zerar") zerar();
   else document.getElementById("dados-arq").click();
 });
 root.addEventListener("change", ev => {
