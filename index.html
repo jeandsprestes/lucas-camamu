@@ -1,0 +1,1188 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Estoque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style id="css">
+:root{
+  --ground:#F6F4F1; --surface:#FFFFFF; --ink:#241B16; --muted:#76685F; --line:#E3DCD5;
+  --accent:#A9561F; --accent-soft:#F3E4D8; --leaf:#4F6B3E; --leaf-soft:#E3EBDB;
+  --warn:#9A5B00; --warn-soft:#FBEBCF; --no:#8E3B34; --no-soft:#F5DEDB; --on-accent:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#161210; --surface:#201A16; --ink:#F0E9E3; --muted:#A5968B; --line:#382E27;
+    --accent:#E08A52; --accent-soft:#3A2518; --leaf:#9DBB84; --leaf-soft:#243020;
+    --warn:#F0B35A; --warn-soft:#3A2A10; --no:#E8948B; --no-soft:#3A1E1B; --on-accent:#1A120D;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#161210; --surface:#201A16; --ink:#F0E9E3; --muted:#A5968B; --line:#382E27;
+  --accent:#E08A52; --accent-soft:#3A2518; --leaf:#9DBB84; --leaf-soft:#243020;
+  --warn:#F0B35A; --warn-soft:#3A2A10; --no:#E8948B; --no-soft:#3A1E1B; --on-accent:#1A120D;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:28px 48px}
+body.is-owner{padding-bottom:110px}
+.wrap{max-width:920px;margin:0 auto;display:grid;gap:36px}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.15}
+h2{font-size:20px}
+h3{font-size:16px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+header{display:grid;gap:6px}
+header p{margin:0;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:2px;align-content:start}
+.stat b{font-size:24px;font-weight:600}
+.stat span{color:var(--muted);font-size:13px}
+.stat em{font-style:normal;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+.stat.due b{color:var(--warn)}
+.stat.money b{color:var(--leaf)}
+section{display:grid;gap:14px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.chip.ok{background:var(--leaf-soft);color:var(--leaf)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.no{background:var(--no-soft);color:var(--no)}
+.neg{color:var(--no)} .pos{color:var(--leaf)}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{font-weight:600;border-top:1px solid var(--line);border-bottom:0}
+td small,td .de{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.nc{color:var(--muted);font-style:italic}
+.barcell{width:24%}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .casa{background:var(--accent)}
+.bar .merc{background:var(--leaf)}
+.bar .vend{background:var(--ink);opacity:.55}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.group ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.group li{display:grid;gap:1px}
+.group li b{font-weight:600}
+.group li span{color:var(--muted);font-size:13px}
+.group li.pendi{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.empty{color:var(--muted);font-style:italic}
+.note{margin:0;color:var(--muted);font-size:13.5px;max-width:68ch}
+.report{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.day{position:relative;padding:0 0 22px 22px;display:grid;gap:8px}
+.day:last-child{padding-bottom:0}
+.day::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ground);border:2px solid var(--accent)}
+.day time{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.day ul{margin:0;padding-left:18px;display:grid;gap:5px;max-width:72ch}
+.day li b{font-weight:600}
+.day .pend{font-size:13.5px;color:var(--warn);margin:0}
+.feito{color:var(--leaf)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.owner-only{display:none}
+.is-owner .owner-only{display:inline-block}
+.mini{border:1px solid var(--line);background:var(--ground);color:var(--ink);border-radius:999px;padding:3px 10px;font:500 12.5px/1.4 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;border:0;border-radius:999px;padding:15px 22px;font:600 15px/1 "IBM Plex Sans",system-ui,sans-serif;background:var(--accent);color:var(--on-accent);box-shadow:0 8px 24px rgba(30,18,10,.25);cursor:pointer;display:flex;gap:8px;align-items:center}
+.fab .cnt{background:var(--on-accent);color:var(--accent);border-radius:999px;min-width:22px;padding:3px 6px;font-size:12.5px;text-align:center}
+dialog.app{border:0;padding:0;width:min(580px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;border-radius:16px 16px 0 0;background:var(--surface);color:var(--ink)}
+@media (min-width:700px){dialog.app{margin:auto;border-radius:16px}}
+dialog.app::backdrop{background:rgba(20,14,10,.5)}
+.app-in{display:grid;gap:16px;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));overflow:auto;max-height:92vh}
+.app-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.app-top h2{font-size:22px}
+.x{border:0;background:none;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--ground);color:var(--ink);border-radius:999px;padding:8px 13px;font:500 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.fld{display:grid;gap:6px}
+.lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.app input[type=text],.app input[type=date],.app input[type=number],.app input[type=tel],.app textarea,.app select{font:16px/1.3 "IBM Plex Sans",system-ui,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--ground);color:var(--ink);width:100%}
+.app textarea{min-height:76px;resize:vertical}
+.qrows{display:grid}
+.qrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.qrow:last-child{border-bottom:0}
+.qrow small{display:block;color:var(--muted);font-size:12.5px}
+.qrow .calc{color:var(--accent);font-weight:500}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--ground);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.step input{width:60px;text-align:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.draft{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.draft li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;background:var(--ground);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+.draft li b{font-weight:600}
+.draft button{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:13px 18px;font:600 15px/1 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;background:var(--accent);color:var(--on-accent)}
+.btn.sec{background:var(--ground);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.err{color:var(--no);font-size:14px;margin:0}
+.msg{color:var(--muted);font-size:13.5px;margin:0}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px}
+.chk input{width:18px;height:18px}
+.divider{border:0;border-top:1px solid var(--line);margin:0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+.abas{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:-14px}
+.abas button{border:0;background:none;padding:10px 14px;margin-bottom:-1px;border-bottom:2px solid transparent;font:600 15px/1.2 "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);cursor:pointer}
+.abas button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.aba{display:grid;gap:36px}
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.vcard .comb{margin:0;font-size:13.5px;color:var(--muted)}
+.vcard .comb b{color:var(--ink);font-weight:600}
+table.vtab{min-width:0}
+.vtab th,.vtab td{padding:6px 4px}
+.vtab th:first-child,.vtab td:first-child{padding-left:0}
+.vtab input{width:60px;font:16px/1.2 "IBM Plex Sans",system-ui,sans-serif;padding:8px 6px;border:1px solid var(--line);border-radius:8px;background:var(--ground);color:var(--ink);text-align:center}
+.vin{display:none}
+.is-owner .vin{display:table-cell}
+.vown{display:none}
+.is-owner .vown{display:flex}
+.vpag{align-items:center;gap:10px;font-size:14px}
+.vpag input{width:110px;font:16px/1.2 "IBM Plex Sans",system-ui,sans-serif;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--ground);color:var(--ink)}
+.pendv{margin:0;font-size:13.5px;color:var(--warn)}
+#vist-msg:empty{display:none}
+.vcard .preco{margin:0;font-size:14px;line-height:1.45}
+.vcard .preco small{color:var(--muted);font-size:12.5px}
+.vres{display:none;gap:5px;background:var(--ground);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.is-owner .vres{display:grid}
+.vres .l{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-variant-numeric:tabular-nums}
+.vres .l b{font-weight:600;white-space:nowrap}
+.vres .tot{border-top:1px solid var(--line);padding-top:6px;margin-top:2px}
+.vres .tot span{font-weight:600}
+.vres .tot b{color:var(--accent);font-size:16px}
+.vres small{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.vres .av{margin:0;color:var(--warn);font-size:13px}
+.vtab .vvend{display:block;margin-top:3px;font-size:12px;color:var(--accent);font-weight:500;white-space:nowrap}
+.vtab .vvend:empty{display:none}
+.vtab .vvend.neg{color:var(--no);font-weight:600}
+footer .dados{margin-top:12px;justify-content:center;flex-wrap:wrap}
+</style>
+<div id="root"></div>
+<script type="application/json" id="state">{"v":2,"rev":0,"atualizado":"25/11/2026","taxaLoja":0.3,"cfg":{"titulo":"Estoque Geleias e Granolas","local":"Exemplo com dados inventados · revenda Rita","dono":"Rita","parceiro":"Tomás","rodape":"Dados de exemplo, todos inventados. Troque pelos seus em Importar dados.","chave":"exemplo"},"linhas":{"geleia":{"nome":"Geleia","desc":"pote de vidro, frutas da roça","peso":"240 g","custo":9,"adesivo":0.5,"vista":13,"consig":14,"consumidor":20,"compra":0,"cota":2,"validade":"2027-04-30"},"granola":{"nome":"Granola","desc":"pacote kraft","peso":"300 g","custo":11,"adesivo":0,"vista":15,"consig":16,"consumidor":24,"compra":0,"cota":1,"validade":null}},"itens":[{"k":"gam","linha":"geleia","nome":"Amora","curto":"amora","rot":"amora"},{"k":"ggo","linha":"geleia","nome":"Goiaba","curto":"goiaba","rot":"goiaba"},{"k":"gtr","linha":"granola","nome":"Tradicional","curto":"tradicional","rot":"tradicional"}],"lojas":[{"id":"emporio","nome":"Empório da Ponte","termos":"loja fica com 30% da prateleira","preco":{"geleia":{"rec":14,"prat":20},"granola":{"rec":16,"prat":24}}},{"id":"praca","nome":"Mercadinho da Praça","termos":"paga no fim do mês","preco":{"geleia":{"rec":13.5,"prat":19,"aprox":true}}},{"id":"sereno","nome":"Café Sereno","termos":"","preco":{}}],"mov":[{"id":"x01","d":"2026-11-03","t":"dia","txt":"Chegada da primeira remessa"},{"id":"x02","d":"2026-11-03","t":"entrada","it":{"gam":12,"ggo":12,"gtr":10}},{"id":"x03","d":"2026-11-05","t":"entrega","loja":"emporio","it":{"gam":4,"ggo":4,"gtr":4},"rep":false},{"id":"x04","d":"2026-11-05","t":"entrega","loja":"praca","it":{"gam":3,"ggo":3},"rep":false},{"id":"x05","d":"2026-11-06","t":"cortesia","it":{"ggo":1}},{"id":"x06","d":"2026-11-08","t":"amostra","it":{"gtr":1},"v":11},{"id":"x07","d":"2026-11-10","t":"nota","loja":"sereno","st":"voltar","txt":"dono volta de viagem dia 20"},{"id":"x08","d":"2026-11-10","t":"nota","pend":true,"txt":"levar etiqueta nova da granola"},{"id":"x09","d":"2026-11-19","t":"dia","txt":"Vistoria nas lojas"},{"id":"x10","d":"2026-11-19","t":"venda","loja":"emporio","it":{"gam":2,"ggo":1},"pu":{"geleia":14},"v":42,"cont":true},{"id":"x11","d":"2026-11-19","t":"venda","loja":"emporio","it":{"gtr":1},"pu":{"granola":16},"v":16,"cont":true},{"id":"x12","d":"2026-11-19","t":"venda","loja":"praca","it":{"gam":1,"ggo":2},"pu":{"geleia":13.5},"v":40.5,"cont":true},{"id":"x13","d":"2026-11-19","t":"pagamento","loja":"emporio","v":42},{"id":"x14","d":"2026-11-22","t":"direta","it":{"gam":1},"v":20},{"id":"x15","d":"2026-11-25","t":"repasse","v":40}]}</script>
+<script id="app">
+(() => {
+"use strict";
+
+//@engine-start
+function ENGINE(){
+  const r2 = x => Math.round(x * 100) / 100;
+  const brl = v => r2(v).toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const dBR = iso => { const [y, m, d] = iso.split("-"); return d + "/" + m + "/" + y; };
+  const dCurto = iso => { const p = iso.split("-"); return p[2] + "/" + p[1]; };
+  const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  const ponto = s => /[.!?]$/.test(s) ? s : s + ".";
+  const LOJA_T = ["venda", "conf", "entrega", "pagamento", "preco", "loja", "nota"];
+  const quem = S => (S.cfg && S.cfg.dono) || "Eu", parc = S => (S.cfg && S.cfg.parceiro) || "Fornecedor";
+
+  function qtdTxt(S, q){
+    const parts = [];
+    for (const l of Object.keys(S.linhas)){
+      const its = S.itens.filter(i => i.linha === l && q && q[i.k]);
+      if (!its.length) continue;
+      const tot = its.reduce((s, i) => s + q[i.k], 0);
+      const nome = S.linhas[l].nome;
+      if (its.length === 1) parts.push(tot + " " + nome + " " + its[0].curto);
+      else parts.push(tot + " " + nome + " (" + its.map(i => q[i.k] + " " + i.rot).join(" · ") + ")");
+    }
+    return parts.join(" e ");
+  }
+
+  function calc(S){
+    const IT = S.itens, K = IT.map(i => i.k), LIN = Object.keys(S.linhas);
+    const lin = k => IT.find(i => i.k === k).linha;
+    const z = () => Object.fromEntries(K.map(k => [k, 0]));
+    const it = {rec:z(), cort:z(), comp:z(), amos:z(), aj:z(), avul:z(), casa:z(), lojas:z(), vend:z()};
+    const lojas = new Map();
+    const L = id => {
+      let x = lojas.get(id);
+      if (!x){ x = {id, nome:id, termos:"", preco:{}, status:"contato", statusObs:""}; lojas.set(id, x); }
+      if (!x.est){ x.est = z(); x.ent = z(); x.vend = z(); x.valor = 0; x.valorLin = {}; x.pago = 0; x.enzo = 0; x.conf = {}; }
+      return x;
+    };
+    for (const l of S.lojas){ const x = L(l.id); x.nome = l.nome; x.termos = l.termos || ""; x.preco = JSON.parse(JSON.stringify(l.preco || {})); }
+    const compras = [], repasses = [], vendas = [], diretas = [];
+    let caixa = 0, enzoDireta = 0;
+    const pend = new Map(), feitos = new Set();
+    const mov = S.mov.map((e, i) => ({e, i})).sort((a, b) => a.e.d < b.e.d ? -1 : a.e.d > b.e.d ? 1 : a.i - b.i).map(x => x.e);
+    for (const e of mov){
+      const q = e.it || {};
+      const each = f => { for (const k of K) if (q[k]) f(k, q[k]); };
+      const custoDe = () => { let c = 0, a = 0; each((k, n) => { const ln = S.linhas[lin(k)]; c += n * ln.custo; a += n * (ln.adesivo || 0); }); return [c, a]; };
+      switch (e.t){
+        case "entrada": each((k, n) => { it.rec[k] += n; it.casa[k] += n; }); break;
+        case "cortesia": each((k, n) => { it.cort[k] += n; it.casa[k] -= n; }); break;
+        case "compra": each((k, n) => { it.comp[k] += n; it.casa[k] -= n; }); compras.push(e); break;
+        case "amostra": each((k, n) => { it.amos[k] += n; it.casa[k] -= n; }); if (e.v) compras.push(e); break;
+        case "ajuste": each((k, n) => { it.aj[k] += n; it.casa[k] -= n; }); break;
+        case "avulsa": each((k, n) => { it.avul[k] += n; it.vend[k] += n; it.casa[k] -= n; }); compras.push(e); break;
+        case "comeu": each((k, n) => { it.comp[k] += n; it.casa[k] -= n; }); compras.push(e); break;
+        case "loja": { const x = L(e.loja); if (e.nome) x.nome = e.nome; if (e.termos != null) x.termos = e.termos; if (e.preco) Object.assign(x.preco, e.preco); break; }
+        case "preco": { const x = L(e.loja); x.preco[e.linha] = {rec:e.rec, prat:e.prat}; break; }
+        case "entrega": { const x = L(e.loja); each((k, n) => { it.casa[k] -= n; it.lojas[k] += n; x.est[k] += n; x.ent[k] += n; }); x.status = "ativa"; x.statusObs = ""; break; }
+        case "venda": {
+          const x = L(e.loja), [c, a] = custoDe();
+          each((k, n) => {
+            const l = lin(k);
+            it.lojas[k] -= n; it.vend[k] += n; x.est[k] -= n; x.vend[k] += n; x.conf[l] = e.d;
+            x.valorLin[l] = (x.valorLin[l] || 0) + n * ((e.pu && e.pu[l]) || 0);
+          });
+          const enzo = c + (e.v - c - a) / 2;
+          x.valor += e.v; x.enzo += enzo; vendas.push({e, enzo});
+          break;
+        }
+        case "conf": { const x = L(e.loja); x.conf[e.linha] = e.d; break; }
+        case "pagamento": { const x = L(e.loja); x.pago += e.v; caixa += e.v; break; }
+        case "repasse": repasses.push(e); caixa -= e.v; break;
+        case "direta": {
+          const [c, a] = custoDe(); let qt = 0;
+          each((k, n) => { it.casa[k] -= n; it.vend[k] += n; qt += n; });
+          const pu = qt ? e.v / qt : 0; let base = 0;
+          each((k, n) => { base += n * Math.min(pu, S.linhas[lin(k)].vista); });
+          enzoDireta += c + (base - c - a) / 2; caixa += e.v; diretas.push(e);
+          break;
+        }
+        case "nota": {
+          if (e.loja && e.st){ const x = L(e.loja); x.status = e.st; x.statusObs = e.txt || ""; }
+          if (e.pend) pend.set(e.id, e);
+          break;
+        }
+        case "feito": feitos.add(e.ref); break;
+      }
+    }
+    const resto = {};
+    for (const x of lojas.values()) resto[x.id] = x.pago;
+    for (const v of vendas){
+      const pago = Math.min(resto[v.e.loja], v.e.v);
+      resto[v.e.loja] -= pago; v.pago = pago;
+      v.status = pago >= v.e.v - 0.005 ? "recebido" : pago > 0 ? "parcial" : "a receber";
+    }
+    let enzoPago = 0, enzoPend = 0;
+    for (const x of lojas.values()){
+      if (!x.valor) continue;
+      const f = Math.min(1, x.pago / x.valor);
+      enzoPago += x.enzo * f; enzoPend += x.enzo * (1 - f);
+    }
+    enzoPago += enzoDireta;
+    const comprasV = compras.reduce((s, e) => s + e.v, 0), repV = repasses.reduce((s, e) => s + e.v, 0);
+    const cota = {};
+    for (const l of LIN){
+      const usada = K.filter(k => lin(k) === l).reduce((s, k) => s + it.cort[k], 0);
+      cota[l] = {total:S.linhas[l].cota, usada, rest:Math.max(0, S.linhas[l].cota - usada)};
+    }
+    const lv = [...lojas.values()];
+    return {
+      K, LIN, lin, it, lojas, vendas, compras, repasses, diretas, caixa, enzoPago, enzoPend, comprasV, repV,
+      deve: comprasV + enzoPago - repV, cota,
+      aReceber: lv.reduce((s, x) => s + (x.valor - x.pago), 0),
+      recebido: lv.reduce((s, x) => s + x.pago, 0),
+      pendAbertas: [...pend.values()].filter(p => !feitos.has(p.id)), pend, feitos
+    };
+  }
+
+  function parteLoja(S, e){
+    switch (e.t){
+      case "venda": return "vendeu " + qtdTxt(S, e.it) + (e.cont ? ", pela contagem da prateleira" : "");
+      case "conf": return "nenhum " + S.linhas[e.linha].nome + " vendido";
+      case "entrega": return e.rep ? "reposto com " + qtdTxt(S, e.it) : "recebeu " + qtdTxt(S, e.it) + " em consignado";
+      case "pagamento": return "pagou " + brl(e.v);
+      case "preco": return "novo preço do " + S.linhas[e.linha].nome + ": " + esc(quem(S)) + " recebe " + brl(e.rec) + (e.prat ? ", prateleira " + brl(e.prat) : "");
+      case "loja": return "loja cadastrada";
+      case "nota": return e.txt ? esc(e.txt) : "";
+    }
+    return "";
+  }
+
+  function linhaGeral(S, e){
+    const b = (t, x) => "<b>" + t + ":</b> " + x;
+    switch (e.t){
+      case "entrada": return b("Recebido de " + esc(parc(S)), qtdTxt(S, e.it));
+      case "compra": return b(esc(quem(S)) + " comprou", qtdTxt(S, e.it) + " (" + brl(e.v) + ")");
+      case "amostra": return b("Amostras para lojistas", qtdTxt(S, e.it) + (e.v ? ", por conta de " + esc(quem(S)) + " (" + brl(e.v) + ")" : ""));
+      case "ajuste": return b("Ajuste de estoque", "saiu de casa " + qtdTxt(S, e.it) + " sem venda." + (e.obs ? " " + esc(e.obs) : ""));
+      case "repasse": return b(esc(quem(S)) + " pagou " + esc(parc(S)), brl(e.v));
+      case "direta": return b("Venda direta", qtdTxt(S, e.it) + " por " + brl(e.v));
+      case "avulsa": return b("Venda avulsa", qtdTxt(S, e.it) + " (" + brl(e.v) + ")");
+      case "comeu": return b(esc(quem(S)) + " consumiu", qtdTxt(S, e.it) + " (custo de " + esc(parc(S)) + ", " + brl(e.v) + ")");
+      case "nota": return e.txt ? esc(e.txt) : null;
+    }
+    return null;
+  }
+
+  function descreve(S, e, C){
+    const nomeLoja = id => (C && C.lojas.get(id) ? C.lojas.get(id).nome : id);
+    if (e.t === "cortesia") return "<b>Cortesia de " + esc(quem(S)) + ":</b> " + qtdTxt(S, e.it);
+    if (e.t === "dia") return "<b>Título do dia:</b> " + esc(e.txt);
+    if (e.t === "feito"){ const r = S.mov.find(m => m.id === e.ref); return "<b>Pendência resolvida:</b> " + esc(r ? r.txt : ""); }
+    if (e.pend) return "<b>Pendência" + (e.loja ? " · " + esc(nomeLoja(e.loja)) : "") + ":</b> " + esc(e.txt);
+    if (e.loja && LOJA_T.includes(e.t)){
+      let p = parteLoja(S, e);
+      if (e.t === "nota" && e.st) p = ({voltar:"voltar depois", negativa:"não aceitou", ativa:"ativa"}[e.st] || e.st) + (p ? ". " + p : "");
+      return "<b>" + esc(nomeLoja(e.loja)) + ":</b> " + cap(p);
+    }
+    return linhaGeral(S, e) || "";
+  }
+
+  function relatorio(S, C){
+    const porDia = new Map();
+    for (const e of S.mov){ if (!porDia.has(e.d)) porDia.set(e.d, []); porDia.get(e.d).push(e); }
+    const out = [];
+    for (const d of [...porDia.keys()].sort().reverse()){
+      const evs = porDia.get(d);
+      const tit = evs.filter(e => e.t === "dia").pop();
+      const seg = new Map(), gerais = [], pend = [];
+      let vendasDia = 0, pagosDia = 0;
+      for (const e of evs){
+        if (e.t === "venda") vendasDia += e.v;
+        if (e.t === "pagamento") pagosDia += e.v;
+        if (e.pend){ pend.push(esc(e.txt) + (C.feitos.has(e.id) ? ' <span class="feito">(feito)</span>' : "")); continue; }
+        if (e.loja && LOJA_T.includes(e.t)){
+          const p = parteLoja(S, e); if (!p) continue;
+          if (!seg.has(e.loja)) seg.set(e.loja, []);
+          seg.get(e.loja).push(p); continue;
+        }
+        const g = linhaGeral(S, e); if (g) gerais.push(g);
+      }
+      const linhas = [...seg.entries()].map(([id, ps]) => "<b>" + esc(C.lojas.get(id) ? C.lojas.get(id).nome : id) + ":</b> " + ps.map(p => ponto(cap(p))).join(" ")).concat(gerais);
+      if (vendasDia || pagosDia){
+        const xs = [];
+        if (vendasDia) xs.push("vendas do dia somam " + brl(vendasDia) + ", a receber das lojas");
+        xs.push(pagosDia ? "lojas pagaram " + brl(pagosDia) : "nenhum pagamento recebido");
+        linhas.push("<b>Dinheiro:</b> " + xs.join("; ") + ".");
+      }
+      if (!linhas.length && !pend.length) continue;
+      out.push({d, titulo:tit ? tit.txt : "Registro do dia", linhas, pend});
+    }
+    return out;
+  }
+
+  // vistoria de uma loja: tem = {sabor: quantos tem na prateleira}; recebi = R$ pago agora
+  function resumoVistoria(S, C, lojaId, tem, recebi){
+    const x = C.lojas.get(lojaId);
+    const out = {itens:{}, linhas:{}, qtd:0, vendas:0, devia:r2(x.valor - x.pago), recebi:r2(recebi || 0), contou:false, conferir:false, invalido:false, semPreco:[], faltam:[], bloqueia:false};
+    for (const l of Object.keys(S.linhas)){
+      const its = S.itens.filter(i => i.linha === l && x.ent[i.k] > 0);
+      if (!its.length) continue;
+      const p = x.preco[l] || {};
+      const L = {qtd:0, rec:p.rec || 0, valor:0, contou:false, semPreco:!p.rec, faltam:[], conferir:false, invalido:false, bloqueada:false};
+      for (const i of its){
+        const dev = x.est[i.k], t = tem[i.k];
+        if (t == null){ out.itens[i.k] = {deveria:dev, tem:null, vend:null}; L.faltam.push(i); continue; }
+        L.contou = true;
+        if (typeof t !== "number" || !Number.isInteger(t) || t < 0){ out.itens[i.k] = {deveria:dev, tem:t, vend:null, invalido:true}; L.invalido = true; continue; }
+        const vend = dev - t;
+        out.itens[i.k] = {deveria:dev, tem:t, vend};
+        if (vend < 0) L.conferir = true; else L.qtd += vend;
+      }
+      if (!L.contou) L.faltam = [];
+      // o envio (eventosVistoria) recusa a vistoria inteira nesses casos; a prévia não soma essa linha
+      const semPrecoComVenda = L.semPreco && L.qtd > 0;
+      L.bloqueada = L.contou && (L.faltam.length > 0 || L.conferir || L.invalido || semPrecoComVenda);
+      if (L.bloqueada) L.qtd = 0;
+      out.faltam.push(...L.faltam.map(i => S.linhas[l].nome + " " + i.curto));
+      if (L.conferir) out.conferir = true;
+      if (L.invalido) out.invalido = true;
+      if (semPrecoComVenda) out.semPreco.push(S.linhas[l].nome);
+      if (L.bloqueada) out.bloqueia = true;
+      L.valor = r2(L.qtd * L.rec);
+      out.linhas[l] = L;
+      out.qtd += L.qtd; out.vendas += L.valor; out.contou = out.contou || L.contou;
+    }
+    out.vendas = r2(out.vendas);
+    out.fica = r2(out.devia + out.vendas - out.recebi);
+    return out;
+  }
+
+  return {r2, brl, esc, dBR, dCurto, cap, ponto, qtdTxt, calc, parteLoja, linhaGeral, descreve, relatorio, resumoVistoria};
+}
+//@engine-end
+
+const E = ENGINE();
+const {r2, brl, esc, dBR, dCurto} = E;
+const STATE_EL = document.getElementById("state");
+let S = JSON.parse(STATE_EL.textContent);
+const CHAVE = "estoque-app:" + ((S.cfg && S.cfg.chave) || "padrao");
+const LS_DADOS = CHAVE + ":dados";
+try { const g = JSON.parse(localStorage.getItem(LS_DADOS) || "null"); if (g && Array.isArray(g.mov) && (g.rev || 0) >= (S.rev || 0)) S = g; } catch (e) {}
+S.cfg = Object.assign({titulo:"Estoque", local:"", dono:"Eu", parceiro:"Fornecedor", rodape:"", chave:"padrao"}, S.cfg || {});
+S.taxaLoja = S.taxaLoja || 0; S.linhas = S.linhas || {}; S.itens = S.itens || []; S.lojas = S.lojas || []; S.mov = S.mov || [];
+const quem = () => S.cfg.dono, parc = () => S.cfg.parceiro;
+document.title = S.cfg.titulo;
+const root = document.getElementById("root");
+const SK = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>\n';
+const FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap";
+const NC = '<span class="nc">não contado</span>';
+const itensDe = l => S.itens.filter(i => i.linha === l);
+const somaK = (obj, l) => itensDe(l).reduce((s, i) => s + (obj[i.k] || 0), 0);
+const hojeISO = () => { const t = new Date(), p = n => String(n).padStart(2, "0"); return t.getFullYear() + "-" + p(t.getMonth() + 1) + "-" + p(t.getDate()); };
+
+function tabela(cab, linhas, vazio, rodape){
+  const th = cab.map(([t, r]) => "<th" + (r ? ' class="r"' : "") + ">" + t + "</th>").join("");
+  const tb = linhas.length ? linhas.join("") : '<tr><td colspan="' + cab.length + '" class="empty">' + vazio + "</td></tr>";
+  return '<div class="tbl"><table><thead><tr>' + th + "</tr></thead><tbody>" + tb + "</tbody>" + (rodape ? "<tfoot>" + rodape + "</tfoot>" : "") + "</table></div>";
+}
+const dif = x => { const r = r2(x); return r === 0 ? "<span>=</span>" : '<span class="' + (r < 0 ? "neg" : "pos") + '">' + (r > 0 ? "+" : "−") + brl(Math.abs(r)) + "</span>"; };
+
+// chip do cartão: quanto a loja deve (antes) ou fica devendo (enquanto Jean preenche)
+function chipDeve(v, aoVivo, id){
+  const a = id ? ' id="' + id + '"' : "";
+  if (v > 0.004) return '<span class="chip warn"' + a + ">" + (aoVivo ? "fica devendo " : "deve ") + brl(v) + "</span>";
+  if (v < -0.004) return '<span class="chip warn"' + a + ">recebeu " + brl(-v) + " a mais</span>";
+  return '<span class="chip ok"' + a + ">nada a receber</span>";
+}
+// quadro de valores de uma loja, recalculado a cada número digitado
+function resumoVistHtml(R, avisos){
+  const det = Object.keys(R.linhas).filter(l => R.linhas[l].contou).map(l => {
+    const L = R.linhas[l];
+    if (L.bloqueada) return esc(S.linhas[l].nome) + ": fora da conta até corrigir";
+    if (!L.qtd) return esc(S.linhas[l].nome) + ": nada vendido";
+    return L.qtd + " " + esc(S.linhas[l].nome) + " × " + brl(L.rec) + " = " + brl(L.valor);
+  });
+  const av = (avisos || []).slice();
+  const trava = " Enquanto isso, a vistoria não é enviada (nenhuma loja).";
+  if (R.faltam.length) av.push("Conte também: " + R.faltam.join(", ") + "." + trava);
+  if (R.conferir) av.push("Algum sabor tem mais do que deveria ter. Confira a contagem." + trava);
+  if (R.invalido) av.push("Há contagem que não é um número inteiro." + trava);
+  if (R.semPreco.length) av.push("Sem preço combinado para " + R.semPreco.join(", ") + ". Cadastre em Registrar › Mais… › Mudar preço." + trava);
+  const fica = R.fica;
+  return '<div class="l"><span>Vendeu nesta vistoria</span><b>' + brl(R.vendas) + "</b></div>" +
+    (det.length ? "<small>" + det.join("<br>") + "</small>" : "") +
+    '<div class="l"><span>A loja já devia</span><b>' + brl(R.devia) + "</b></div>" +
+    '<div class="l"><span>Recebi agora</span><b>− ' + brl(R.recebi) + "</b></div>" +
+    '<div class="l tot"><span>' + (fica < -0.004 ? "Recebeu a mais" : "Fica devendo") + "</span><b>" + brl(Math.abs(fica)) + "</b></div>" +
+    av.map(t => '<p class="av">' + esc(t) + "</p>").join("");
+}
+function totalVistHtml(deviam, vendas, recebi, bloqueadas){
+  return '<div class="l"><span>Vendas nesta vistoria (todas as lojas)</span><b>' + brl(vendas) + "</b></div>" +
+    '<div class="l"><span>Recebido nesta vistoria</span><b>− ' + brl(recebi) + "</b></div>" +
+    '<div class="l tot"><span>Lojas ficam devendo (total)</span><b>' + brl(deviam + vendas - recebi) + "</b></div>" +
+    (bloqueadas && bloqueadas.length ? '<p class="av">Envio travado até corrigir: ' + bloqueadas.map(esc).join(", ") + ".</p>" : "");
+}
+
+// roteiro da vistoria: o que cada loja deveria ter, campo para o que tem, o combinado
+const VIST_TIT = "Vistoria nas lojas";
+const lojasVistoria = C => [...C.lojas.values()].filter(x => x.status === "ativa" && Object.keys(S.linhas).some(l => somaK(x.ent, l) > 0));
+function vistoriaHtml(C){
+  const ativas = lojasVistoria(C);
+  const ult = S.mov.filter(e => e.t === "dia" && e.txt === VIST_TIT).map(e => e.d).sort().pop();
+  let totDev = 0;
+  const cards = ativas.map(x => {
+    const ls = Object.keys(S.linhas).filter(l => somaK(x.ent, l) > 0);
+    const comb = ls.map(l => { const p = x.preco[l] || {}; return "<b>" + esc(S.linhas[l].nome) + ":</b> " + (p.rec ? brl(p.rec) + " por unidade vendida" : "sem preço combinado") + (p.prat ? " · prateleira " + (p.aprox ? "≈ " : "") + brl(p.prat) : ""); }).join("<br>");
+    const rows = ls.map(l => itensDe(l).filter(i => x.ent[i.k] > 0).map(i => {
+      totDev += x.est[i.k];
+      const id = x.id + "-" + i.k, nome = S.linhas[l].nome + " " + i.curto;
+      return "<tr><td>" + esc(nome) + '</td><td class="r">' + x.est[i.k] + "</td>" +
+        '<td class="r vin"><input type="text" inputmode="numeric" id="vt-' + id + '" data-vist aria-label="' + esc(x.nome + ", " + nome + ": quantos tem") + '"><small class="vvend" id="vv-' + id + '"></small></td>' +
+        '<td class="r vin"><input type="text" inputmode="numeric" id="vr-' + id + '" data-vist placeholder="0" aria-label="' + esc(x.nome + ", " + nome + ": quantos repus") + '"></td></tr>';
+    }).join("")).join("");
+    const aRec = x.valor - x.pago;
+    const pend = C.pendAbertas.filter(p => p.loja === x.id).map(p => '<p class="pendv">Pendência: ' + esc(p.txt) + "</p>").join("");
+    return '<article class="vcard"><div class="head"><h3>' + esc(x.nome) + "</h3>" + chipDeve(aRec, false, "vc-" + x.id) + "</div>" +
+      '<p class="preco"><b>Preço combinado</b><br>' + comb + (x.termos ? "<br><small>" + esc(E.cap(x.termos)) + "</small>" : "") + "</p>" +
+      '<table class="vtab"><thead><tr><th>Sabor</th><th class="r">Deveria ter</th><th class="r vin">Tem</th><th class="r vin">Repus</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+      '<div class="vown vpag"><label for="vp-' + esc(x.id) + '">Recebi agora (R$)</label><input type="text" inputmode="decimal" id="vp-' + esc(x.id) + '" data-vist placeholder="0,00"></div>' +
+      '<div class="vres" id="vs-' + esc(x.id) + '" aria-live="polite">' + resumoVistHtml(E.resumoVistoria(S, C, x.id, {}, 0)) + "</div>" +
+      pend + "</article>";
+  }).join("");
+  const casa = {}; for (const k of C.K) if (C.it.casa[k] > 0) casa[k] = C.it.casa[k];
+  const voltar = [...C.lojas.values()].filter(x => x.status === "voltar");
+  return '<section class="vist"><div class="head"><h2>Roteiro da vistoria</h2><span class="chip">' + (ult ? "última vistoria " + dCurto(ult) : "primeira vistoria") + "</span></div>" +
+    '<p class="note">Deveria haver <b class="num">' + totDev + "</b> chocolates em " + ativas.length + " lojas. Em casa para repor: " + (E.qtdTxt(S, casa) || "nada") + ".</p>" +
+    '<p class="note vown">Conte a prateleira de cada loja e anote quanto repôs. Deixe em branco o que não conferir. Ao enviar, as vendas saem da contagem e este roteiro vira o da próxima vistoria.</p>' +
+    '<div class="vcards">' + cards + "</div>" +
+    '<div class="vres" id="vist-total" aria-live="polite">' + totalVistHtml(C.aReceber, 0, 0) + "</div>" +
+    (voltar.length ? '<p class="note"><b>Voltar também:</b> ' + voltar.map(x => esc(x.nome) + (x.statusObs ? " (" + esc(x.statusObs) + ")" : "")).join("; ") + "</p>" : "") +
+    '<div class="vown btns"><button type="button" class="btn" id="vist-enviar">Enviar vistoria</button></div>' +
+    '<p class="msg" id="vist-msg" role="status"></p></section>';
+}
+
+function render(){
+  const C = E.calc(S);
+  const lin = S.linhas;
+  const tot = (obj, l) => somaK(obj, l);
+
+  // resumo
+  const stat = (n, l, c, t) => '<div class="stat ' + c + '"><b class="num">' + n + "</b><span>" + l + "</span>" + (t ? '<em class="num">' + t + "</em>" : "") + "</div>";
+  const casaTxt = l => C.cota[l].rest ? (tot(C.it.casa, l) - C.cota[l].rest) + " para venda · " + C.cota[l].rest + " de cortesia" : "";
+  const stats = Object.keys(lin).map(l =>
+    stat(tot(C.it.casa, l), esc(lin[l].nome) + " em casa", "", casaTxt(l)) +
+    stat(tot(C.it.lojas, l), esc(lin[l].nome) + " nas lojas", "", "vendidos " + tot(C.it.vend, l))).concat([
+    stat(brl(C.aReceber), "a receber das lojas", "money", "vendas conferidas, ainda não pagas"),
+    stat(brl(C.recebido), "recebido das lojas", "", ""),
+    stat(brl(C.deve), esc(quem()) + " deve a " + esc(parc()), "due", "")
+  ]).join("");
+
+  // mercados
+  const lv = [...C.lojas.values()];
+  const grupo = (titulo, cls, lista, obs) => '<div class="group"><div class="head"><h3>' + titulo + '</h3><span class="chip ' + cls + '">' + lista.length + "</span></div>" +
+    (lista.length ? "<ul>" + lista.map(x => "<li><b>" + esc(x.nome) + "</b><span>" + esc(obs(x)) + "</span></li>").join("") + "</ul>" : '<p class="empty" style="margin:0">Nenhum</p>') + "</div>";
+  const ativas = lv.filter(x => x.status === "ativa");
+  const pendHtml = C.pendAbertas.length ? '<div class="group"><div class="head"><h3>Pendências</h3><span class="chip warn">' + C.pendAbertas.length + "</span></div><ul>" +
+    C.pendAbertas.map(p => '<li class="pendi"><span><b>' + esc(p.txt) + "</b><span> desde " + dCurto(p.d) + '</span></span><button class="mini owner-only" data-feito="' + esc(p.id) + '">feito</button></li>').join("") + "</ul></div>" : "";
+  const mercados = '<div class="status">' +
+    grupo("Com produto", "ok", ativas, x => x.termos) +
+    grupo("Voltar", "warn", lv.filter(x => x.status === "voltar"), x => x.statusObs) +
+    grupo("Não aceitaram", "no", lv.filter(x => x.status === "negativa"), x => x.statusObs) + pendHtml + "</div>";
+
+  // produto nas lojas
+  const linhasLoja = [];
+  let tEnt = 0, tVend = 0, tVal = 0;
+  for (const x of lv){
+    for (const l of Object.keys(lin)){
+      const ent = tot(x.ent, l); if (!ent) continue;
+      const vend = tot(x.vend, l), est = tot(x.est, l), cf = x.conf[l], p = x.preco[l] || {};
+      const det = itensDe(l).length > 1 ? itensDe(l).map(i => x.est[i.k] + " " + i.curto).join(" · ") : "";
+      const val = x.valorLin[l] || 0;
+      tEnt += ent; tVend += vend; tVal += val;
+      linhasLoja.push("<tr><td>" + esc(x.nome) + "</td><td>" + lin[l].nome + "</td><td class=\"r\">" + ent + "</td>" +
+        '<td class="r">' + (cf ? vend + "<small>conferido em " + dCurto(cf) + "</small>" : NC) + "</td>" +
+        '<td class="r">' + est + (det ? "<small>" + det + "</small>" : "") + "</td>" +
+        '<td class="r">' + (p.rec ? brl(p.rec) : "—") + '</td><td class="r">' + (p.prat ? (p.aprox ? "≈ " : "") + brl(p.prat) : "—") + "</td>" +
+        '<td class="r">' + (val ? brl(val) : "—") + "</td></tr>");
+    }
+  }
+  const tLojas = tabela([["Loja"], ["Produto"], ["Entregue", 1], ["Vendido", 1], ["Na loja", 1], [esc(quem()) + " recebe/un", 1], ["Prateleira", 1], ["Vendas", 1]], linhasLoja, "Nenhuma entrega ainda.",
+    "<tr><td>Total</td><td></td><td class=\"r\">" + tEnt + '</td><td class="r">' + tVend + '</td><td></td><td></td><td></td><td class="r">' + brl(tVal) + "</td></tr>");
+  const contas = lv.filter(x => x.valor || x.pago).map(x => "<tr><td>" + esc(x.nome) + '</td><td class="r">' + brl(x.valor) + '</td><td class="r">' + brl(x.pago) + '</td><td class="r">' + brl(x.valor - x.pago) + "</td></tr>");
+  const tContas = tabela([["Loja"], ["Vendido", 1], ["Pago", 1], ["A receber", 1]], contas, "Nenhuma venda ainda.",
+    contas.length ? '<tr><td>Total</td><td class="r">' + brl(C.aReceber + C.recebido) + '</td><td class="r">' + brl(C.recebido) + '</td><td class="r">' + brl(C.aReceber) + "</td></tr>" : "");
+
+  // estoque por linha
+  const estoque = l => {
+    const its = itensDe(l);
+    const g = (i, o) => o[i.k] || 0;
+    const fora = i => g(i, C.it.cort) + g(i, C.it.amos) + g(i, C.it.aj);
+    const rows = its.map(i => {
+      const r = g(i, C.it.rec) || 1;
+      return "<tr><td>" + esc(i.nome) + '</td><td class="barcell"><div class="bar"><i class="casa" style="width:' + (g(i, C.it.casa) / r * 100) + '%"></i><i class="merc" style="width:' + (g(i, C.it.lojas) / r * 100) + '%"></i><i class="vend" style="width:' + ((g(i, C.it.vend) + g(i, C.it.comp)) / r * 100) + '%"></i></div></td>' +
+        '<td class="r">' + g(i, C.it.rec) + '</td><td class="r">' + fora(i) + '</td><td class="r">' + g(i, C.it.comp) + '</td><td class="r">' + g(i, C.it.casa) + '</td><td class="r">' + g(i, C.it.lojas) + '</td><td class="r">' + g(i, C.it.vend) + "</td></tr>";
+    });
+    const s = o => its.reduce((a, i) => a + (o[i.k] || 0), 0);
+    return tabela([["Sabor"], ["Onde está"], ["Recebido", 1], ["Fora da venda", 1], [esc(quem()) + " consumiu", 1], ["Em casa", 1], ["Nas lojas", 1], ["Vendido", 1]], rows, "",
+      '<tr><td>Total</td><td></td><td class="r">' + s(C.it.rec) + '</td><td class="r">' + (s(C.it.cort) + s(C.it.amos) + s(C.it.aj)) + '</td><td class="r">' + s(C.it.comp) + '</td><td class="r">' + s(C.it.casa) + '</td><td class="r">' + s(C.it.lojas) + '</td><td class="r">' + s(C.it.vend) + "</td></tr>");
+  };
+  const notaEst = l => {
+    const c = C.cota[l], amos = tot(C.it.amos, l), aj = tot(C.it.aj, l), comp = tot(C.it.comp, l), avul = tot(C.it.avul, l);
+    const xs = [c.usada + " da cortesia de " + c.total + " deixada para " + esc(quem()) + (c.rest ? "" : " (esgotada)")];
+    if (amos) xs.push(amos + (amos > 1 ? " amostras" : " amostra") + " para lojistas");
+    if (aj) xs.push(aj + " de ajuste de contagem");
+    let t = "Fora da venda: " + xs.join(", ") + ".";
+    if (comp) t += " " + esc(quem()) + " consumiu " + comp + ", pagos a " + esc(parc()) + " pelo custo (ver acerto).";
+    if (avul) t += " Venda avulsa, fora das lojas: " + avul + " (ver acerto).";
+    t += c.rest ? " Em casa, " + (tot(C.it.casa, l) - c.rest) + " são para venda e " + c.rest + " restam da cortesia." : " Tudo o que está em casa é para venda.";
+    return t;
+  };
+  const valChip = l => {
+    const v = lin[l].validade;
+    if (v === null) return '<span class="chip">validade a confirmar</span>';
+    if (!v) return "";
+    const n = Math.ceil((new Date(v + "T00:00:00") - new Date()) / 86400000);
+    return '<span class="chip ' + (n > 45 ? "ok" : "warn") + '">' + (n > 0 ? "vence em " + n + " dias · " + dBR(v) : "validade vencida") + "</span>";
+  };
+
+  // vendas
+  const vendasRows = C.vendas.slice().reverse().map(v => {
+    const st = v.status, cls = st === "recebido" ? "ok" : "warn";
+    return '<tr><td class="num">' + dCurto(v.e.d) + "</td><td>" + esc(C.lojas.get(v.e.loja).nome) + "</td><td>" + E.qtdTxt(S, v.e.it) + (v.e.cont ? "<small>pela contagem da prateleira</small>" : "") + '</td><td class="r">' + brl(v.e.v) + '</td><td><span class="chip ' + cls + '">' + st + "</span></td></tr>";
+  });
+  const tVendas = tabela([["Data"], ["Loja"], ["Produto"], ["Valor", 1], ["Situação"]], vendasRows, "Nenhuma venda conferida ainda.",
+    vendasRows.length ? '<tr><td>Total</td><td></td><td></td><td class="r">' + brl(C.vendas.reduce((s, v) => s + v.e.v, 0)) + "</td><td></td></tr>" : "");
+
+  // acerto
+  const ac = C.compras.map(e => '<tr><td class="num">' + dBR(e.d) + "</td><td>" + (e.t === "amostra" ? "Amostras para lojistas, por conta de " + esc(quem()) + ": " : e.t === "avulsa" ? "Venda avulsa: " : e.t === "comeu" ? esc(quem()) + " consumiu, pelo custo: " : esc(quem()) + " comprou ") + E.qtdTxt(S, e.it) + '</td><td class="r">' + brl(e.v) + '</td><td><span class="chip warn">a pagar</span></td></tr>');
+  if (C.enzoPago > 0.004) ac.push('<tr><td></td><td>Parte de ' + esc(parc()) + ' nas vendas já pagas pelas lojas</td><td class="r">' + brl(C.enzoPago) + '</td><td><span class="chip warn">a pagar</span></td></tr>');
+  if (C.enzoPend > 0.004) ac.push('<tr><td></td><td>Parte de ' + esc(parc()) + ' nas vendas ainda não pagas pelas lojas</td><td class="r">' + brl(C.enzoPend) + '</td><td><span class="chip">aguarda lojas pagarem</span></td></tr>');
+  for (const e of C.repasses) ac.push('<tr><td class="num">' + dBR(e.d) + '</td><td>' + esc(quem()) + ' pagou ' + esc(parc()) + '</td><td class="r">−' + brl(e.v) + '</td><td><span class="chip ok">pago</span></td></tr>');
+  const tAcerto = tabela([["Data"], ["Item"], ["Valor", 1], ["Situação"]], ac, "Nada em aberto.",
+    '<tr><td></td><td>Total a pagar agora</td><td class="r">' + brl(C.deve) + "</td><td></td></tr>");
+
+  // precos e comparacao
+  const tPrecos = tabela([["Produto"], ["Custo", 1], ["Mercado à vista", 1], ["Mercado consignado", 1], ["Consumidor", 1]],
+    Object.values(lin).map(p => "<tr><td>" + esc(p.nome) + (p.peso ? " (" + esc(p.peso) + ")" : "") + '</td><td class="r">' + brl(p.custo + (p.adesivo || 0)) + '</td><td class="r">' + brl(p.vista) + '</td><td class="r">' + brl(p.consig) + '</td><td class="r">' + brl(p.consumidor) + "</td></tr>"), "");
+  const comp = [], ctot = {};
+  for (const x of lv){
+    for (const l of Object.keys(lin)){
+      const ent = tot(x.ent, l), p = x.preco[l]; if (!ent || !p) continue;
+      const c = lin[l];
+      comp.push("<tr><td>" + esc(x.nome) + "</td><td>" + c.nome + '</td><td class="r">' + ent + '</td><td class="r">' + brl(p.rec) + '<span class="de">combinado ' + brl(c.consig) + '</span></td><td class="r">' + dif(p.rec - c.consig) + "</td>" +
+        '<td class="r">' + (p.prat ? (p.aprox ? "≈ " : "") + brl(p.prat) : "—") + '<span class="de">sugerido ' + brl(c.consumidor) + '</span></td><td class="r">' + (p.prat ? dif(p.prat - c.consumidor) : "—") + "</td></tr>");
+      ctot[l] = ctot[l] || {q:0, comb:0, efet:0};
+      ctot[l].q += ent; ctot[l].comb += ent * c.consig; ctot[l].efet += ent * p.rec;
+    }
+  }
+  const T = Object.values(ctot).reduce((a, x) => ({q:a.q + x.q, comb:a.comb + x.comb, efet:a.efet + x.efet}), {q:0, comb:0, efet:0});
+  const tComp = tabela([["Loja"], ["Produto"], ["Entregue", 1], [esc(quem()) + " recebe", 1], ["Diferença/un", 1], ["Prateleira", 1], ["Diferença/un", 1]], comp, "");
+  const tCompTot = tabela([["Se vender tudo o que foi entregue"], ["Qtd", 1], ["Pelo combinado", 1], ["Efetivo", 1], ["Diferença", 1]],
+    Object.entries(ctot).map(([l, x]) => "<tr><td>" + lin[l].nome + '</td><td class="r">' + x.q + '</td><td class="r">' + brl(x.comb) + '</td><td class="r">' + brl(x.efet) + '</td><td class="r">' + dif(x.efet - x.comb) + "</td></tr>"), "",
+    '<tr><td>Total</td><td class="r">' + T.q + '</td><td class="r">' + brl(T.comb) + '</td><td class="r">' + brl(T.efet) + '</td><td class="r">' + dif(T.efet - T.comb) + "</td></tr>");
+  const fecha = l => { const p = Math.ceil(lin[l].consig / (1 - S.taxaLoja) * 2) / 2; return "R$ " + p.toFixed(2).replace(".", ",") + " (rende " + brl(p * (1 - S.taxaLoja)) + ")"; };
+
+  // relatorio
+  const rel = E.relatorio(S, C).map(d => '<article class="day"><time class="num">' + dBR(d.d) + "</time><h3>" + esc(d.titulo) + "</h3>" +
+    (d.linhas.length ? "<ul>" + d.linhas.map(x => "<li>" + x + "</li>").join("") + "</ul>" : "") +
+    (d.pend.length ? '<p class="pend">Pendências: ' + d.pend.join(" · ") + "</p>" : "") + "</article>").join("");
+
+  const Q = esc(quem()), P = esc(parc()), LS_ = Object.keys(lin);
+  const secLinhas = LS_.map(l => '<section><div class="head"><h2>' + esc(lin[l].nome) + (lin[l].desc ? " — " + esc(lin[l].desc) : "") + "</h2>" + valChip(l) + "</div>" +
+      '<div class="legend"><span style="--c:var(--accent)">em casa</span><span style="--c:var(--leaf)">nas lojas</span><span style="--c:var(--muted)">vendido ou consumido por ' + Q + "</span></div>" +
+      estoque(l) + '<p class="note">' + notaEst(l) + "</p></section>").join("");
+  const adesivos = LS_.filter(l => lin[l].adesivo > 0).map(l => "Custo do " + esc(lin[l].nome) + " inclui o adesivo: " + brl(lin[l].adesivo) + " por unidade. ").join("");
+  const notaComp = S.taxaLoja > 0 && LS_.length ? '<p class="note">Com a loja ficando com ' + r2(S.taxaLoja * 100) + "% da prateleira, um " + esc(lin[LS_[0]].nome) + " a " + brl(lin[LS_[0]].consumidor) + " rende " + brl(lin[LS_[0]].consumidor * (1 - S.taxaLoja)) +
+      ". Prateleira que fecha o consignado combinado: " + LS_.map(l => esc(lin[l].nome) + " a " + fecha(l)).join(" e ") + ".</p>" : "";
+  root.innerHTML = '<div class="wrap">' +
+    '<header><span class="eyebrow">' + esc(S.cfg.local) + "</span><h1>" + esc(S.cfg.titulo) + '</h1><p>Atualizado em <span class="num">' + esc(S.atualizado) + "</span>. Números conferidos por contagem física.</p></header>" +
+    '<nav class="abas" role="tablist" aria-label="Seções"><button type="button" role="tab" data-aba="painel" aria-selected="true">Painel</button><button type="button" role="tab" data-aba="vistoria" aria-selected="false">Vistoria</button></nav>' +
+    '<div class="aba" id="aba-painel" role="tabpanel">' +
+    '<div class="stats">' + stats + "</div>" +
+    '<section><div class="head"><h2>Mercados</h2></div>' + mercados + "</section>" +
+    '<section><div class="head"><h2>Produto nas lojas</h2><span class="chip">consignado</span></div>' + tLojas + tContas +
+      '<p class="note">"' + Q + ' recebe" é o valor que a loja repassa por unidade vendida, antes da divisão entre ' + Q + " e " + P + '. Venda conferida fica "a receber" até a loja pagar.</p></section>' +
+    secLinhas +
+    '<section><div class="head"><h2>Vendas</h2></div>' + tVendas + "</section>" +
+    '<section><div class="head"><h2>Acerto com ' + P + "</h2></div>" + tAcerto +
+      '<p class="note">Das vendas, sai o custo de ' + P + " e o adesivo (reembolso de " + Q + "); o lucro que sobra é dividido 50/50. A parte de " + P + " é repassada quando cada loja paga. O que " + Q + " consome além da cortesia e as amostras para lojistas pagam a " + P + " só o custo (" + LS_.map(l => esc(lin[l].nome) + " " + brl(lin[l].custo)).join(", ") + ").</p></section>" +
+    '<section><div class="head"><h2>Preços combinados</h2></div>' + tPrecos +
+      '<p class="note">' + adesivos + "Divisão do lucro entre " + Q + " e " + P + ": 50/50.</p></section>" +
+    '<section><div class="head"><h2>Combinado × efetivo nas lojas</h2></div>' + tComp + tCompTot + notaComp + "</section>" +
+    '<section id="sec-relatorio"><div class="head"><h2>Relatório</h2><span class="chip">dia a dia</span></div><div class="report">' + rel + "</div></section>" +
+    '</div><div class="aba" id="aba-vistoria" role="tabpanel" hidden>' + vistoriaHtml(C) + "</div>" +
+    "<footer>" + esc(S.cfg.rodape || "Painel mantido por " + quem() + ".") +
+    '<div class="btns dados"><button type="button" class="btn sec" data-dados="html">Baixar cópia (HTML)</button><button type="button" class="btn sec" data-dados="json">Exportar dados (JSON)</button><button type="button" class="btn sec" data-dados="importar">Importar dados (JSON)</button><input type="file" id="dados-arq" accept=".json,application/json" hidden></div>' +
+    "</footer></div>";
+  return C;
+}
+
+let C0 = render();
+
+// ================= APP (só para o dono) =================
+const LS = CHAVE + ":rascunho";
+let drafts = [];
+try { drafts = JSON.parse(localStorage.getItem(LS) || "[]"); } catch (e) { drafts = []; }
+if (!Array.isArray(drafts)) drafts = [];
+drafts = drafts.filter(d => d && d.id && !S.mov.some(m => m.id === d.id));
+const saveDrafts = () => { try { localStorage.setItem(LS, JSON.stringify(drafts)); } catch (e) {} };
+const NS = {artifact:null, comments:null, diag:"verificando"};
+const LIN = Object.keys(S.linhas);
+const linDe = k => S.itens.find(i => i.k === k).linha;
+const nomeItem = k => { const i = S.itens.find(x => x.k === k); return S.linhas[i.linha].nome + " " + i.curto; };
+const num = s => { const n = parseFloat(String(s == null ? "" : s).replace(",", ".")); return isFinite(n) ? n : NaN; };
+const novoId = () => "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const proj = () => E.calc(Object.assign({}, S, {mov:S.mov.concat(drafts)}));
+const strip = h => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+
+const novaVazia = () => { const n = {nome:"", termos:""}; for (const l of LIN){ n["rec_" + l] = ""; n["prat_" + l] = ""; } return n; };
+const TIPOS = [["conf", "Conferi uma loja"], ["entrega", "Repus / entreguei"], ["pagamento", "Loja pagou"], ["consumo", "Comi / comprei"], ["nota", "Nota"], ["mais", "Mais…"]];
+const MAIS = [["amostra", "Amostra para lojista"], ["entrada", "Chegou mercadoria de " + parc()], ["direta", "Venda direta"], ["repasse", "Paguei " + parc()], ["ajuste", "Ajuste de estoque"], ["preco", "Mudar preço numa loja"], ["dia", "Título do dia"]];
+const F = {tipo:"conf", sub:"amostra", loja:null, linha:null, modo:"cont", q:{}, v:"", txt:"", pend:false, st:"", porJean:true, rec:"", prat:"", nova:novaVazia()};
+let dlg, fab, erro = "", aviso = "", avisar = true, podeJulius = "…", salvando = false, copiaTxt = "", montado = false;
+
+function docFor(st){
+  const css = document.getElementById("css").textContent;
+  const app = document.getElementById("app").textContent;
+  const json = JSON.stringify(st).replace(/</g, "\\u003c");
+  return SK + '<title>' + esc(st.cfg.titulo) + '</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="' + FONTS + '">\n<style id="css">' + css + '</style>\n<div id="root"></div>\n<script type="application/json" id="state">' + json + '<\/script>\n<script id="app">' + app + '<\/script>\n\n</body></html>';
+}
+
+function tipoAtual(){ return F.tipo === "mais" ? F.sub : F.tipo; }
+
+function lojaChips(lista, sel, extra){
+  return '<div class="seg">' + lista.map(x => '<button type="button" data-loja="' + esc(x.id) + '" aria-pressed="' + (sel === x.id) + '">' + esc(x.nome) + "</button>").join("") + (extra || "") + "</div>";
+}
+function stepper(k, val, label, sub, reg){
+  return '<div class="qrow"><div>' + label + (sub ? "<small>" + sub + "</small>" : "") + '</div><div class="step"><button type="button" data-dec="' + k + '" aria-label="menos">−</button><input type="number" inputmode="numeric" min="0" id="q-' + k + '" data-q="' + k + '"' + (reg != null ? ' data-reg="' + reg + '"' : "") + ' value="' + (val || 0) + '"><button type="button" data-inc="' + k + '" aria-label="mais">+</button></div></div>';
+}
+function calcTxt(reg, val){ return F.modo === "cont" ? "vendeu " + (reg - val) : "fica " + (reg - val); }
+function qtdTodos(Cp, limite){
+  return '<div class="fld"><span class="lbl">Quantidades</span><div class="qrows">' + S.itens.map(i => stepper(i.k, F.q[i.k], esc(S.linhas[i.linha].nome + " " + i.curto), limite ? "em casa: " + Cp.it.casa[i.k] : "")).join("") + "</div></div>";
+}
+
+function formHtml(){
+  const Cp = proj(), T = tipoAtual();
+  const lv = [...Cp.lojas.values()];
+  const comEstoque = lv.filter(x => LIN.some(l => somaK(x.ent, l) > 0));
+  let h = "";
+  if (T === "conf"){
+    h += '<div class="fld"><span class="lbl">Loja</span>' + lojaChips(comEstoque, F.loja) + "</div>";
+    if (F.loja){
+      const x = Cp.lojas.get(F.loja), ls = LIN.filter(l => somaK(x.ent, l) > 0);
+      if (!F.linha || !ls.includes(F.linha)) F.linha = ls[0];
+      h += '<div class="fld"><span class="lbl">Produto</span><div class="seg">' + ls.map(l => '<button type="button" data-linha="' + l + '" aria-pressed="' + (F.linha === l) + '">' + esc(S.linhas[l].nome) + "</button>").join("") + "</div></div>";
+      h += '<div class="fld"><span class="lbl">Como você conferiu</span><div class="seg"><button type="button" data-modo="cont" aria-pressed="' + (F.modo === "cont") + '">Contei a prateleira</button><button type="button" data-modo="vend" aria-pressed="' + (F.modo === "vend") + '">Sei quanto vendeu</button></div></div>';
+      h += '<div class="fld"><span class="lbl">' + (F.modo === "cont" ? "Quanto tem na prateleira" : "Quanto vendeu") + '</span><div class="qrows">' + itensDe(F.linha).map(i => {
+        const reg = x.est[i.k];
+        if (F.q[i.k] == null) F.q[i.k] = F.modo === "cont" ? reg : 0;
+        const val = Math.floor(num(F.q[i.k]) || 0);
+        const vend = F.modo === "cont" ? reg - val : val;
+        const sub = "registrado na loja: " + reg + ' · <span class="calc" id="calc-' + i.k + '">' + calcTxt(reg, val) + "</span>";
+        return stepper(i.k, F.q[i.k], esc(itensDe(F.linha).length > 1 ? i.nome : S.linhas[F.linha].nome + " " + i.curto), sub, reg);
+      }).join("") + "</div></div>";
+    }
+  } else if (T === "entrega"){
+    h += '<div class="fld"><span class="lbl">Loja</span>' + lojaChips(lv.filter(x => x.status !== "negativa"), F.loja, '<button type="button" data-loja="__nova" aria-pressed="' + (F.loja === "__nova") + '">+ loja nova</button>') + "</div>";
+    if (F.loja === "__nova"){
+      const n = F.nova;
+      h += '<div class="fld"><span class="lbl">Nome da loja</span><input type="text" id="nv-nome" value="' + esc(n.nome) + '"></div>';
+      h += '<div class="fld"><span class="lbl">Combinado com a loja</span><input type="text" id="nv-termos" placeholder="ex.: loja fica com 30% da prateleira" value="' + esc(n.termos) + '"></div>';
+      for (const l of LIN) h += '<div class="grid2"><div class="fld"><span class="lbl">' + esc(S.linhas[l].nome) + ': ' + esc(quem()) + ' recebe</span><input type="text" inputmode="decimal" id="nv-rec_' + l + '" value="' + esc(n["rec_" + l]) + '"></div><div class="fld"><span class="lbl">Prateleira</span><input type="text" inputmode="decimal" id="nv-prat_' + l + '" value="' + esc(n["prat_" + l]) + '"></div></div>';
+    }
+    h += qtdTodos(Cp, true);
+  } else if (T === "pagamento"){
+    const dev = lv.filter(x => x.valor - x.pago > 0.004);
+    h += '<div class="fld"><span class="lbl">Loja</span>' + (dev.length ? lojaChips(dev, F.loja) : '<p class="msg">Nenhuma loja com valor a receber.</p>') + "</div>";
+    if (F.loja){ const x = Cp.lojas.get(F.loja); if (F.v === "") F.v = String(r2(x.valor - x.pago)).replace(".", ","); h += '<div class="fld"><span class="lbl">Valor recebido (a receber: ' + brl(x.valor - x.pago) + ')</span><input type="text" inputmode="decimal" id="f-v" value="' + esc(F.v) + '"></div>'; }
+  } else if (T === "consumo"){
+    h += '<p class="msg">Cortesia restante: ' + LIN.map(l => esc(S.linhas[l].nome) + " " + Cp.cota[l].rest).join(" · ") + ". Passou disso, " + esc(quem()) + " paga a " + esc(parc()) + " só o custo (" + LIN.map(l => esc(S.linhas[l].nome) + " " + brl(S.linhas[l].custo)).join(" · ") + ").</p>";
+    h += qtdTodos(Cp, true);
+  } else if (T === "nota"){
+    h += '<div class="fld"><span class="lbl">Loja (opcional)</span>' + lojaChips(lv, F.loja, '<button type="button" data-loja="" aria-pressed="' + (!F.loja) + '">sem loja</button>') + "</div>";
+    h += '<div class="fld"><span class="lbl">Nota</span><textarea id="f-txt" placeholder="ex.: vendeu pouco; voltar sexta">' + esc(F.txt) + "</textarea></div>";
+    h += '<label class="chk"><input type="checkbox" id="f-pend"' + (F.pend ? " checked" : "") + "> É uma pendência (algo a fazer)</label>";
+    if (F.loja) h += '<div class="fld"><span class="lbl">Situação da loja</span><select id="f-st"><option value="">manter</option><option value="voltar"' + (F.st === "voltar" ? " selected" : "") + '>voltar depois</option><option value="negativa"' + (F.st === "negativa" ? " selected" : "") + '>não aceitou</option><option value="ativa"' + (F.st === "ativa" ? " selected" : "") + ">com produto</option></select></div>";
+  } else {
+    h += '<div class="fld"><span class="lbl">O quê</span><select id="f-sub">' + MAIS.map(([k, t]) => '<option value="' + k + '"' + (F.sub === k ? " selected" : "") + ">" + esc(t) + "</option>").join("") + "</select></div>";
+    if (T === "amostra"){ h += qtdTodos(Cp, true) + '<label class="chk"><input type="checkbox" id="f-jean"' + (F.porJean ? " checked" : "") + "> Por conta de " + esc(quem()) + " (pelo custo)</label>"; }
+    if (T === "entrada"){ h += qtdTodos(Cp, false); }
+    if (T === "direta"){ h += qtdTodos(Cp, true) + '<div class="fld"><span class="lbl">Valor total recebido</span><input type="text" inputmode="decimal" id="f-v" value="' + esc(F.v) + '"></div>'; }
+    if (T === "repasse"){ if (F.v === "") F.v = String(r2(Cp.deve)).replace(".", ","); h += '<div class="fld"><span class="lbl">Valor pago a ' + esc(parc()) + ' (devido agora: ' + brl(Cp.deve) + ')</span><input type="text" inputmode="decimal" id="f-v" value="' + esc(F.v) + '"></div>'; }
+    if (T === "ajuste"){ h += '<p class="msg">Use quando sair mercadoria de casa sem venda nem consumo registrado (contagem não bate, quebrou, estragou).</p>' + qtdTodos(Cp, true) + '<div class="fld"><span class="lbl">Motivo</span><input type="text" id="f-txt" value="' + esc(F.txt) + '"></div>'; }
+    if (T === "preco"){
+      h += '<div class="fld"><span class="lbl">Loja</span>' + lojaChips(lv.filter(x => x.status !== "negativa"), F.loja) + "</div>";
+      h += '<div class="fld"><span class="lbl">Produto</span><div class="seg">' + LIN.map(l => '<button type="button" data-linha="' + l + '" aria-pressed="' + (F.linha === l) + '">' + esc(S.linhas[l].nome) + "</button>").join("") + "</div></div>";
+      h += '<div class="grid2"><div class="fld"><span class="lbl">' + esc(quem()) + ' recebe</span><input type="text" inputmode="decimal" id="f-rec" value="' + esc(F.rec) + '"></div><div class="fld"><span class="lbl">Prateleira</span><input type="text" inputmode="decimal" id="f-prat" value="' + esc(F.prat) + '"></div></div>';
+    }
+    if (T === "dia"){ h += '<div class="fld"><span class="lbl">Título do dia no relatório</span><input type="text" id="f-txt" value="' + esc(F.txt) + '"></div>'; }
+  }
+  return h;
+}
+
+function buildEvents(){
+  const Cp = proj(), T = tipoAtual(), d = dlg.querySelector("#f-data").value || hojeISO();
+  const fail = m => ({erro:m});
+  const clean = () => { const o = {}; for (const k in F.q){ const n = Math.max(0, Math.floor(num(F.q[k]) || 0)); if (n) o[k] = n; } return o; };
+  const cabeEmCasa = it => { for (const k in it) if (it[k] > Cp.it.casa[k]) return "Em casa só há " + Cp.it.casa[k] + " " + nomeItem(k) + "."; return null; };
+  switch (T){
+    case "conf": {
+      if (!F.loja || !F.linha) return fail("Escolha a loja e o produto.");
+      const x = Cp.lojas.get(F.loja), it = {};
+      for (const i of itensDe(F.linha)){
+        const reg = x.est[i.k], val = Math.max(0, Math.floor(num(F.q[i.k]) || 0));
+        const vend = F.modo === "cont" ? reg - val : val;
+        if (vend < 0) return fail(i.nome + ": você contou " + val + ", mas o registro tem " + reg + " na loja. Confira a contagem.");
+        if (vend > reg) return fail(i.nome + ": vendeu " + vend + ", mas o registro tem só " + reg + " na loja.");
+        if (vend) it[i.k] = vend;
+      }
+      if (!Object.keys(it).length) return [{id:novoId(), d, t:"conf", loja:F.loja, linha:F.linha}];
+      const p = x.preco[F.linha];
+      if (!p || !p.rec) return fail("Essa loja não tem preço cadastrado para " + S.linhas[F.linha].nome + ". Use Mais… › Mudar preço.");
+      const v = Object.values(it).reduce((s, n) => s + n * p.rec, 0);
+      return [{id:novoId(), d, t:"venda", loja:F.loja, it, pu:{[F.linha]:p.rec}, v:r2(v), cont:F.modo === "cont"}];
+    }
+    case "entrega": {
+      let lojaId = F.loja; const extra = [];
+      if (lojaId === "__nova"){
+        const n = F.nova; if (!n.nome.trim()) return fail("Dê um nome à loja nova.");
+        lojaId = n.nome.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "") + Date.now().toString(36).slice(-3);
+        const preco = {};
+        for (const l of LIN){ const rec = num(n["rec_" + l]), prat = num(n["prat_" + l]); if (rec > 0) preco[l] = {rec, prat:prat > 0 ? prat : null}; }
+        extra.push({id:novoId(), d, t:"loja", loja:lojaId, nome:n.nome.trim(), termos:n.termos.trim(), preco});
+      }
+      if (!lojaId) return fail("Escolha a loja.");
+      const it = clean(); if (!Object.keys(it).length) return fail("Informe as quantidades.");
+      const e1 = cabeEmCasa(it); if (e1) return fail(e1);
+      const x = Cp.lojas.get(lojaId), precoDe = l => (x && x.preco[l]) || (extra[0] && extra[0].preco[l]);
+      for (const k in it) if (!precoDe(linDe(k))) return fail("Informe quanto " + quem() + " recebe pelo " + S.linhas[linDe(k)].nome + " nessa loja.");
+      const rep = !!(x && LIN.some(l => somaK(x.ent, l) > 0));
+      return extra.concat([{id:novoId(), d, t:"entrega", loja:lojaId, it, rep}]);
+    }
+    case "pagamento": {
+      if (!F.loja) return fail("Escolha a loja.");
+      const v = num(F.v); if (!(v > 0)) return fail("Informe o valor recebido.");
+      return [{id:novoId(), d, t:"pagamento", loja:F.loja, v:r2(v)}];
+    }
+    case "consumo": {
+      const it = clean(); if (!Object.keys(it).length) return fail("Informe as quantidades.");
+      const e1 = cabeEmCasa(it); if (e1) return fail(e1);
+      const rest = {}; for (const l of LIN) rest[l] = Cp.cota[l].rest;
+      const cort = {}, comp = {}; let v = 0;
+      for (const k in it){ const l = linDe(k), c = Math.min(rest[l], it[k]); rest[l] -= c; if (c) cort[k] = c; const b = it[k] - c; if (b){ comp[k] = b; v += b * S.linhas[l].custo; } }
+      const out = [];
+      if (Object.keys(cort).length) out.push({id:novoId(), d, t:"cortesia", it:cort});
+      if (Object.keys(comp).length) out.push({id:novoId(), d, t:"comeu", it:comp, v:r2(v)});
+      return out;
+    }
+    case "nota": {
+      const txt = F.txt.trim(); if (!txt) return fail("Escreva a nota.");
+      const e = {id:novoId(), d, t:"nota", txt};
+      if (F.loja) e.loja = F.loja;
+      if (F.pend) e.pend = true;
+      if (F.st && F.loja) e.st = F.st;
+      return [e];
+    }
+    case "amostra": {
+      const it = clean(); if (!Object.keys(it).length) return fail("Informe as quantidades.");
+      const e1 = cabeEmCasa(it); if (e1) return fail(e1);
+      const e = {id:novoId(), d, t:"amostra", it};
+      if (F.porJean){ let v = 0; for (const k in it) v += it[k] * S.linhas[linDe(k)].custo; e.v = r2(v); }
+      return [e];
+    }
+    case "entrada": { const it = clean(); if (!Object.keys(it).length) return fail("Informe as quantidades."); return [{id:novoId(), d, t:"entrada", it}]; }
+    case "direta": {
+      const it = clean(); if (!Object.keys(it).length) return fail("Informe as quantidades.");
+      const e1 = cabeEmCasa(it); if (e1) return fail(e1);
+      const v = num(F.v); if (!(v > 0)) return fail("Informe o valor recebido.");
+      return [{id:novoId(), d, t:"direta", it, v:r2(v)}];
+    }
+    case "repasse": { const v = num(F.v); if (!(v > 0)) return fail("Informe o valor pago."); return [{id:novoId(), d, t:"repasse", v:r2(v)}]; }
+    case "ajuste": {
+      const it = clean(); if (!Object.keys(it).length) return fail("Informe as quantidades.");
+      const e1 = cabeEmCasa(it); if (e1) return fail(e1);
+      return [{id:novoId(), d, t:"ajuste", it, obs:F.txt.trim()}];
+    }
+    case "preco": {
+      if (!F.loja || !F.linha) return fail("Escolha a loja e o produto.");
+      const rec = num(F.rec), prat = num(F.prat); if (!(rec > 0)) return fail("Informe quanto " + quem() + " recebe.");
+      return [{id:novoId(), d, t:"preco", loja:F.loja, linha:F.linha, rec:r2(rec), prat:prat > 0 ? r2(prat) : null}];
+    }
+    case "dia": { const txt = F.txt.trim(); if (!txt) return fail("Escreva o título."); return [{id:novoId(), d, t:"dia", txt}]; }
+  }
+  return fail("Tipo desconhecido.");
+}
+
+function resetForm(keepTipo){
+  const t = F.tipo, s = F.sub;
+  Object.assign(F, {loja:null, linha:null, modo:"cont", q:{}, v:"", txt:"", pend:false, st:"", porJean:true, rec:"", prat:"", nova:novaVazia()});
+  if (keepTipo){ F.tipo = t; F.sub = s; }
+}
+
+function drawApp(manter){
+  if (!dlg) return;
+  const velho = dlg.querySelector(".app-in"), topo = velho && manter !== false ? velho.scrollTop : 0;
+  const Cp = proj();
+  const dataVal = (dlg.querySelector("#f-data") || {}).value || hojeISO();
+  dlg.innerHTML = '<div class="app-in app">' +
+    '<div class="app-top"><h2>Registrar</h2><button type="button" class="x" data-act="fechar" aria-label="Fechar">×</button></div>' +
+    '<div class="fld"><span class="lbl">Data</span><input type="date" id="f-data" value="' + esc(dataVal) + '"></div>' +
+    '<div class="seg" role="group" aria-label="Tipo">' + TIPOS.map(([k, t]) => '<button type="button" data-tipo="' + k + '" aria-pressed="' + (F.tipo === k) + '">' + t + "</button>").join("") + "</div>" +
+    formHtml() +
+    (erro ? '<p class="err" role="alert">' + esc(erro) + "</p>" : "") +
+    '<div class="btns"><button type="button" class="btn sec" data-act="add">Adicionar à lista</button></div>' +
+    '<hr class="divider">' +
+    '<div class="fld"><span class="lbl">Lista para salvar (' + drafts.length + ")</span>" +
+    (drafts.length ? '<ul class="draft">' + drafts.map((dr, i) => "<li><span>" + E.descreve(S, dr, Cp) + ' <small class="nc">' + dCurto(dr.d) + '</small></span><button type="button" data-rm="' + i + '" aria-label="Remover">×</button></li>').join("") + "</ul>" : '<p class="msg">Nada na lista ainda. Preencha acima e toque em “Adicionar à lista”.</p>') + "</div>" +
+    (NS.artifact ? '<p class="msg">Salvar guarda os dados neste navegador. Para backup ou para levar a outro aparelho, use os botões no fim do painel.</p>'
+    : '<p class="err">Esta tela não consegue salvar (' + esc(NS.diag) + '). Monte a lista e toque em “Copiar texto”.</p>') +
+    (aviso ? '<p class="msg" role="status">' + esc(aviso) + "</p>" : "") +
+    (copiaTxt ? '<div class="fld"><span class="lbl">Texto da lista (se não copiou, toque e selecione tudo)</span><textarea readonly id="f-copia" rows="6">' + esc(copiaTxt) + "</textarea></div>" : "") +
+    '<div class="btns"><button type="button" class="btn" data-act="salvar"' + (drafts.length && !salvando && NS.artifact ? "" : " disabled") + ">" + (salvando ? "Salvando…" : "Salvar") + '</button><button type="button" class="btn sec" data-act="copiar"' + (drafts.length ? "" : " disabled") + ">Copiar texto</button></div>" +
+    "</div>";
+  const novo = dlg.querySelector(".app-in"); if (novo) novo.scrollTop = topo;
+  updFab();
+}
+
+function updFab(){ if (fab) fab.innerHTML = "Registrar" + (drafts.length ? ' <span class="cnt">' + drafts.length + "</span>" : ""); }
+
+function textoJulius(lista){
+  const Cp = proj();
+  const t = "Registro pelo app de estoque\n" + lista.map(dr => "- " + dCurto(dr.d) + " · " + strip(E.descreve(S, dr, Cp))).join("\n") + "";
+  const dados = "\n\nDADOS " + JSON.stringify(lista);
+  return (t + dados).length <= 3900 ? t + dados : (t.length > 3800 ? t.slice(0, 3790) + "\n(…)" : t);
+}
+
+async function salvar(){
+  if (!drafts.length || salvando) return;
+  salvando = true; aviso = ""; drawApp();
+  const S2 = JSON.parse(JSON.stringify(S));
+  S2.mov = S2.mov.concat(drafts);
+  const t = new Date(), p = n => String(n).padStart(2, "0");
+  S2.atualizado = p(t.getDate()) + "/" + p(t.getMonth() + 1) + "/" + t.getFullYear();
+  if (!NS.artifact){ salvando = false; aviso = "Salvar não está disponível nesta tela. Use “Copiar texto” e mande no chat."; drawApp(); return; }
+  try {
+    await NS.artifact.publish(docFor(S2));
+    drafts = []; saveDrafts();
+    aviso = "Salvo. A página vai recarregar com os números novos.";
+    salvando = false; drawApp();
+  } catch (e){
+    salvando = false;
+    const c = e && e.code;
+    aviso = c === "conflict" ? "Outra versão foi salva antes desta. A página vai recarregar; sua lista continua guardada, é só salvar de novo."
+      : (c === "not_writer" || c === "not_granted") ? "Esta conta não pode salvar o painel. Use “Copiar texto” e mande no chat."
+      : c === "rate_limited" ? "Muitos salvamentos seguidos. Espere um pouco e salve de novo."
+      : "Não salvou (" + (c || "erro") + "). Tente de novo ou use “Copiar texto”.";
+    drawApp();
+  }
+}
+
+function lerCampos(){
+  if (!dlg) return;
+  const g = id => dlg.querySelector("#" + id);
+  if (g("f-v")) F.v = g("f-v").value;
+  if (g("f-txt")) F.txt = g("f-txt").value;
+  if (g("f-pend")) F.pend = g("f-pend").checked;
+  if (g("f-st")) F.st = g("f-st").value;
+  if (g("f-jean")) F.porJean = g("f-jean").checked;
+  if (g("f-rec")) F.rec = g("f-rec").value;
+  if (g("f-prat")) F.prat = g("f-prat").value;
+  if (g("f-avisar")) avisar = g("f-avisar").checked;
+  for (const k of Object.keys(F.nova)) if (g("nv-" + k)) F.nova[k] = g("nv-" + k).value;
+  dlg.querySelectorAll("[data-q]").forEach(inp => { F.q[inp.dataset.q] = inp.value; });
+}
+
+function mountApp(){
+  if (montado) return; montado = true;
+  document.body.classList.add("is-owner");
+  fab = document.createElement("button");
+  fab.type = "button"; fab.className = "fab";
+  document.body.appendChild(fab); updFab();
+  dlg = document.createElement("dialog");
+  dlg.className = "app"; dlg.setAttribute("aria-label", "Registrar movimento");
+  document.body.appendChild(dlg);
+  const abrir = async () => {
+    erro = ""; drawApp(false);
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    if (NS.comments){ try { podeJulius = await NS.comments.canSendToClaude(); } catch (e){ podeJulius = "off"; } } else podeJulius = "off";
+    lerCampos(); drawApp();
+  };
+  fab.addEventListener("click", abrir);
+  root.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-feito]"); if (!b) return;
+    drafts.push({id:novoId(), d:hojeISO(), t:"feito", ref:b.dataset.feito}); saveDrafts(); abrir();
+  });
+  dlg.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    lerCampos();
+    const ds = b.dataset;
+    if (ds.act === "fechar"){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); return; }
+    if (ds.tipo){ F.tipo = ds.tipo; resetForm(true); erro = ""; }
+    else if (ds.loja !== undefined){ F.loja = ds.loja || null; F.linha = null; F.q = {}; F.v = ""; erro = ""; }
+    else if (ds.linha){ F.linha = ds.linha; F.q = {}; erro = ""; }
+    else if (ds.modo){ F.modo = ds.modo; F.q = {}; }
+    else if (ds.dec || ds.inc){
+      const k = ds.dec || ds.inc; const n = Math.max(0, Math.floor(num(F.q[k]) || 0) + (ds.inc ? 1 : -1)); F.q[k] = String(n);
+      const inp = dlg.querySelector("#q-" + k);
+      if (inp){ inp.value = String(n); if (inp.dataset.reg != null){ const c = dlg.querySelector("#calc-" + k); if (c) c.textContent = calcTxt(+inp.dataset.reg, n); } return; }
+    }
+    else if (ds.rm !== undefined){ drafts.splice(+ds.rm, 1); saveDrafts(); }
+    else if (ds.act === "add"){
+      const r = buildEvents();
+      if (r.erro){ erro = r.erro; }
+      else { drafts.push(...r); saveDrafts(); erro = ""; aviso = ""; resetForm(true); }
+    }
+    else if (ds.act === "salvar"){ salvar(); return; }
+    else if (ds.act === "copiar"){
+      const t = textoJulius(drafts);
+      copiaTxt = t;
+      const ok = () => { aviso = "Texto copiado. Cole onde quiser guardar e depois limpe a lista no ×."; drawApp(); };
+      const falhou = () => { aviso = "Não deu para copiar automático. Copie o texto abaixo."; drawApp(); const el = dlg.querySelector("#f-copia"); if (el){ el.focus(); el.select(); } };
+      try { navigator.clipboard.writeText(t).then(ok, falhou); } catch (e){ falhou(); }
+      return;
+    }
+    drawApp();
+  });
+  dlg.addEventListener("change", ev => {
+    if (ev.target.id === "f-sub"){ lerCampos(); F.sub = ev.target.value; resetForm(true); erro = ""; drawApp(); }
+    else if (ev.target.dataset && ev.target.dataset.q){ lerCampos(); }
+    else lerCampos();
+  });
+  dlg.addEventListener("input", ev => {
+    const t = ev.target; if (!t.dataset || !t.dataset.q) return;
+    F.q[t.dataset.q] = t.value;
+    if (t.dataset.reg != null){ const c = dlg.querySelector("#calc-" + t.dataset.q); if (c) c.textContent = calcTxt(+t.dataset.reg, Math.floor(num(t.value)) || 0); }
+  });
+  if (drafts.length) updFab();
+  atualizarVist();
+}
+
+// ================= VISTORIA =================
+const LS_ABA = CHAVE + ":aba", LS_VIST = CHAVE + ":vistoria";
+let enviandoVist = false;
+function mostrarAba(n){
+  if (n !== "vistoria") n = "painel";
+  root.querySelectorAll("[data-aba]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.aba === n)));
+  const p = document.getElementById("aba-painel"), v = document.getElementById("aba-vistoria");
+  if (p) p.hidden = n !== "painel";
+  if (v) v.hidden = n !== "vistoria";
+  try { localStorage.setItem(LS_ABA, n); } catch (e) {}
+}
+function msgVist(t, ruim){ const m = document.getElementById("vist-msg"); if (m){ m.textContent = t; m.className = ruim ? "err" : "msg"; } }
+function camposVist(){ const v = {}; root.querySelectorAll("[data-vist]").forEach(i => { if (i.value.trim()) v[i.id] = i.value; }); return v; }
+function guardarVist(ids){ try { localStorage.setItem(LS_VIST, JSON.stringify({base:S.mov.length, v:camposVist(), ids:ids || null})); } catch (e) {} }
+function restaurarVist(){   // rascunho das contagens: volta após recarregar, some quando a vistoria foi salva
+  try {
+    const r = JSON.parse(localStorage.getItem(LS_VIST) || "null");
+    if (!r || !r.v) return;
+    if (r.ids && r.ids.some(id => S.mov.some(m => m.id === id))){ localStorage.removeItem(LS_VIST); return; }
+    for (const id in r.v){ const i = document.getElementById(id); if (i && i.hasAttribute("data-vist")) i.value = r.v[id]; }
+    if (r.base !== S.mov.length && Object.keys(r.v).length) msgVist("O painel mudou desde estas contagens. Confira antes de enviar.", true);
+  } catch (e) {}
+}
+function eventosVistoria(){
+  const C = E.calc(S), d = hojeISO(), ev = [], erros = [];
+  const casa = Object.assign({}, C.it.casa);
+  const val = id => { const i = document.getElementById(id); return i ? i.value.trim() : ""; };
+  const inteiro = s => { const n = num(s); return Number.isInteger(n) && n >= 0 ? n : NaN; };
+  for (const x of lojasVistoria(C)){
+    const ls = LIN.filter(l => somaK(x.ent, l) > 0), daLoja = [], rep = {};
+    for (const l of ls){
+      const its = itensDe(l).filter(i => x.ent[i.k] > 0), cont = {};
+      for (const i of its){
+        const s = val("vt-" + x.id + "-" + i.k); if (s === "") continue;
+        const n = inteiro(s);
+        if (isNaN(n)) erros.push(x.nome + ", " + i.curto + ": contagem inválida."); else cont[i.k] = n;
+      }
+      if (!Object.keys(cont).length) continue;
+      const falta = its.filter(i => cont[i.k] == null);
+      if (falta.length){ erros.push(x.nome + ": conte também " + falta.map(i => S.linhas[l].nome + " " + i.curto).join(", ") + "."); continue; }
+      const it = {};
+      for (const i of its){
+        const vend = x.est[i.k] - cont[i.k];
+        if (vend < 0) erros.push(x.nome + ", " + S.linhas[l].nome + " " + i.curto + ": tem " + cont[i.k] + ", mas deveria ter " + x.est[i.k] + ". Confira a contagem.");
+        else if (vend) it[i.k] = vend;
+      }
+      if (!Object.keys(it).length){ daLoja.push({id:novoId(), d, t:"conf", loja:x.id, linha:l}); continue; }
+      const p = x.preco[l];
+      if (!p || !p.rec){ erros.push(x.nome + ": sem preço do " + S.linhas[l].nome + ". Cadastre em Registrar › Mais… › Mudar preço."); continue; }
+      daLoja.push({id:novoId(), d, t:"venda", loja:x.id, it, pu:{[l]:p.rec}, v:r2(Object.values(it).reduce((s, n) => s + n * p.rec, 0)), cont:true});
+    }
+    for (const l of ls) for (const i of itensDe(l).filter(i => x.ent[i.k] > 0)){
+      const s = val("vr-" + x.id + "-" + i.k); if (s === "") continue;
+      const n = inteiro(s);
+      if (isNaN(n)){ erros.push(x.nome + ", " + i.curto + ": reposição inválida."); continue; }
+      if (!n) continue;
+      if (n > casa[i.k]){ erros.push(x.nome + ": em casa só há " + casa[i.k] + " " + nomeItem(i.k) + " para repor."); continue; }
+      casa[i.k] -= n; rep[i.k] = n;
+    }
+    if (Object.keys(rep).length) daLoja.push({id:novoId(), d, t:"entrega", loja:x.id, it:rep, rep:true});
+    const sp = val("vp-" + x.id);
+    if (sp !== ""){ const v = num(sp); if (v > 0) daLoja.push({id:novoId(), d, t:"pagamento", loja:x.id, v:r2(v)}); else if (v !== 0) erros.push(x.nome + ": valor recebido inválido."); }
+    ev.push(...daLoja);
+  }
+  if (!ev.length && !erros.length) erros.push("Nada preenchido. Conte ao menos uma loja.");
+  if (ev.length && !S.mov.some(e => e.d === d && e.t === "dia")) ev.unshift({id:novoId(), d, t:"dia", txt:VIST_TIT});
+  return {ev, erros};
+}
+async function enviarVistoria(){
+  if (enviandoVist) return;
+  if (!NS.artifact){ msgVist("Esta tela não consegue salvar (" + NS.diag + ").", true); return; }
+  const {ev, erros} = eventosVistoria();
+  if (erros.length){ msgVist(erros.join(" "), true); return; }
+  enviandoVist = true;
+  const b = document.getElementById("vist-enviar");
+  if (b){ b.disabled = true; b.textContent = "Enviando…"; }
+  msgVist("");
+  guardarVist(ev.map(e => e.id));
+  const S2 = JSON.parse(JSON.stringify(S));
+  S2.mov = S2.mov.concat(ev);
+  const t = new Date(), p = n => String(n).padStart(2, "0");
+  S2.atualizado = p(t.getDate()) + "/" + p(t.getMonth() + 1) + "/" + t.getFullYear();
+  try {
+    await NS.artifact.publish(docFor(S2));
+    msgVist("Vistoria registrada. A página recarrega com o roteiro da próxima.");
+  } catch (e){
+    const c = e && e.code;
+    guardarVist(null);
+    msgVist(c === "conflict" ? "Outra versão foi salva antes desta. A página vai recarregar com as suas contagens; confira e envie de novo."
+      : (c === "not_writer" || c === "not_granted") ? "Esta conta não pode salvar o painel."
+      : c === "rate_limited" ? "Muitos salvamentos seguidos. Espere um pouco e envie de novo."
+      : "Não salvou (" + (c || "erro") + "). Tente de novo.", true);
+    enviandoVist = false;
+    if (b){ b.disabled = false; b.textContent = "Enviar vistoria"; }
+  }
+}
+root.addEventListener("click", ev => {
+  const a = ev.target.closest("[data-aba]");
+  if (a){ mostrarAba(a.dataset.aba); return; }
+  if (ev.target.closest("#vist-enviar")) enviarVistoria();
+});
+// recalcula vendas e quanto cada loja fica devendo a cada número digitado
+function atualizarVist(){
+  const C = E.calc(S), dono = document.body.classList.contains("is-owner"), travadas = [];
+  let tv = 0, tr = 0;
+  for (const x of lojasVistoria(C)){
+    const tem = {}, avisos = [];
+    let mexeu = false;
+    for (const k of C.K){
+      const i = document.getElementById("vt-" + x.id + "-" + k); if (!i) continue;
+      const s = i.value.trim(); if (s === "") continue;
+      mexeu = true;
+      const n = num(s);
+      tem[k] = Number.isInteger(n) && n >= 0 ? n : NaN;   // NaN = contagem inválida, trava o envio
+    }
+    let rec = 0;
+    const ip = document.getElementById("vp-" + x.id), sp = ip ? ip.value.trim() : "";
+    if (sp !== ""){ mexeu = true; const v = num(sp); if (v >= 0) rec = v; else avisos.push("Valor recebido inválido."); }
+    const R = E.resumoVistoria(S, C, x.id, tem, rec);
+    for (const k in R.itens){
+      const cel = document.getElementById("vv-" + x.id + "-" + k); if (!cel) continue;
+      const it = R.itens[k], ruim = it.invalido || (it.vend != null && it.vend < 0);
+      cel.textContent = it.invalido ? "número inválido" : it.tem == null ? "" : it.vend < 0 ? "confira" : "vendeu " + it.vend;
+      cel.className = "vvend" + (ruim ? " neg" : "");
+    }
+    const box = document.getElementById("vs-" + x.id); if (box) box.innerHTML = resumoVistHtml(R, avisos);
+    const chip = document.getElementById("vc-" + x.id);
+    if (chip){
+      const vivo = mexeu && dono;
+      chip.outerHTML = vivo && R.bloqueia ? '<span class="chip warn" id="vc-' + x.id + '">contagem a corrigir</span>' : chipDeve(vivo ? R.fica : R.devia, vivo, "vc-" + x.id);
+    }
+    if (R.bloqueia) travadas.push(x.nome);
+    tv += R.vendas; tr += R.recebi;
+  }
+  const tot = document.getElementById("vist-total"); if (tot) tot.innerHTML = totalVistHtml(C.aReceber, tv, tr, travadas);
+}
+root.addEventListener("input", ev => { if (ev.target.hasAttribute && ev.target.hasAttribute("data-vist")){ guardarVist(null); atualizarVist(); } });
+(() => {
+  let ini = "painel";
+  try { ini = localStorage.getItem(LS_ABA) || "painel"; } catch (e) {}
+  if (location.hash === "#vistoria") ini = "vistoria";
+  mostrarAba(ini);
+  restaurarVist();
+  atualizarVist();
+})();
+
+const forcado = () => location.hash === "#registrar";
+window.addEventListener("hashchange", () => { if (forcado()) mountApp(); });
+// salvamento local: o "publicar" grava o estado neste navegador e recarrega a página
+NS.artifact = {publish: async doc => {
+  const m = doc.match(/<script type="application\/json" id="state">([\s\S]*?)<\/script>/);
+  const S2 = JSON.parse(m[1]); S2.rev = (S.rev || 0) + 1;
+  try { localStorage.setItem(LS_DADOS, JSON.stringify(S2)); } catch (e) { throw {code:"armazenamento cheio ou bloqueado"}; }
+  setTimeout(() => location.reload(), 700);
+}};
+NS.diag = "local";
+mountApp(); drawApp();
+
+function baixar(nome, tipo, conteudo){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([conteudo], {type:tipo})); a.download = nome;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+const nomeArq = () => (S.cfg.titulo || "estoque").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + hojeISO();
+root.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-dados]"); if (!b) return;
+  const a = b.dataset.dados;
+  if (a === "html") baixar(nomeArq() + ".html", "text/html", docFor(S));
+  else if (a === "json") baixar(nomeArq() + ".json", "application/json", JSON.stringify(S, null, 2));
+  else document.getElementById("dados-arq").click();
+});
+root.addEventListener("change", ev => {
+  if (ev.target.id !== "dados-arq" || !ev.target.files[0]) return;
+  ev.target.files[0].text().then(txt => {
+    let S2; try { S2 = JSON.parse(txt); } catch (e) { alert("O arquivo não é um JSON válido."); return; }
+    if (!S2 || typeof S2.linhas !== "object" || !Array.isArray(S2.itens) || !Array.isArray(S2.lojas) || !Array.isArray(S2.mov)){ alert("Faltam campos: linhas, itens, lojas e mov."); return; }
+    if (!confirm("Substituir os dados deste navegador pelos do arquivo?")) return;
+    S2.rev = Math.max(S.rev || 0, S2.rev || 0) + 1;
+    try { localStorage.setItem(LS_DADOS, JSON.stringify(S2)); } catch (e) { alert("Não consegui guardar neste navegador."); return; }
+    location.reload();
+  });
+});
+})();
+</script>
+
+</body></html>
