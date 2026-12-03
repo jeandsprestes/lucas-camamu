@@ -2,7 +2,7 @@
   "v": 2,
   "rev": 0,
   "atualizado": "25/11/2026",
-  "taxaLoja": 0.3,
+  "taxaLoja": 0,
   "cfg": {
     "titulo": "Estoque Geleias e Granolas",
     "local": "Exemplo com dados inventados · revenda Rita",
@@ -66,13 +66,17 @@
     {
       "id": "emporio",
       "nome": "Empório da Ponte",
-      "termos": "loja fica com 30% da prateleira",
+      "termos": "paga na vistoria",
       "preco": {
         "geleia": {
-          "rec": 14,
-          "prat": 20
+          "modo": "prat",
+          "pct": 30,
+          "prat": 20,
+          "rec": 14
         },
         "granola": {
+          "modo": "acresc",
+          "pct": 50,
           "rec": 16,
           "prat": 24
         }
@@ -84,9 +88,10 @@
       "termos": "paga no fim do mês",
       "preco": {
         "geleia": {
+          "modo": "acresc",
+          "pct": 40,
           "rec": 13.5,
-          "prat": 19,
-          "aprox": true
+          "prat": 18.9
         }
       }
     },
@@ -95,6 +100,18 @@
       "nome": "Café Sereno",
       "termos": "",
       "preco": {}
+    },
+    {
+      "id": "quitanda",
+      "nome": "Quitanda Boa Vista",
+      "termos": "paga na entrega",
+      "preco": {
+        "geleia": {
+          "modo": "compra",
+          "rec": 13,
+          "prat": null
+        }
+      }
     }
   ],
   "mov": [
@@ -240,6 +257,27 @@
       "d": "2026-11-25",
       "t": "repasse",
       "v": 40
+    },
+    {
+      "id": "x16",
+      "d": "2026-11-24",
+      "t": "compraloja",
+      "loja": "quitanda",
+      "it": {
+        "gam": 2,
+        "ggo": 2
+      },
+      "pu": {
+        "geleia": 13
+      },
+      "v": 52
+    },
+    {
+      "id": "x17",
+      "d": "2026-11-24",
+      "t": "pagamento",
+      "loja": "quitanda",
+      "v": 52
     }
   ]
 }
