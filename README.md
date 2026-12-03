@@ -9,6 +9,18 @@ efetivo, relatório dia a dia e vistoria.
 Vem com **dados de exemplo, todos inventados** (geleias e granolas, a revendedora "Rita" e o
 produtor "Tomás").
 
+## Instalar como app
+
+- **Android (Chrome):** abra o endereço e toque em ⋮ › **Instalar app** (ou "Adicionar à tela
+  inicial"). O ícone vai para a tela inicial e o app abre em tela cheia, sem a barra do navegador.
+- **iPhone (Safari):** toque em Compartilhar (o quadrado com a seta) › **Adicionar à Tela de Início**.
+- **Computador (Chrome ou Edge):** clique no ícone de instalar, no fim da barra de endereço.
+- Depois da primeira visita, o app **abre sem internet**. Com internet, as atualizações chegam
+  sozinhas.
+- Os dados continuam guardados **no aparelho**. No Android, o app instalado e o Chrome usam os
+  mesmos dados. No **iPhone**, o app da Tela de Início guarda os dados **separados** do Safari: se
+  você já registrou algo no Safari, use **Exportar dados** lá e **Importar dados** no app.
+
 ## Como usar
 
 - Funciona no navegador, sem servidor e sem conta. Também dá para baixar o `index.html` e abrir
@@ -51,3 +63,11 @@ na entrega" marcado, já fica recebido.
 
 Também dá para montar um arquivo a partir de `dados-modelo.json` (veja `dados-exemplo.json`) e
 usar **Importar dados**.
+
+## Arquivos
+
+- `index.html`: o app inteiro (os ícones PNG vão dentro dele e do manifesto, em base64)
+- `manifest.webmanifest`: nome, ícones e cores do app instalado
+- `sw.js`: guarda o app no aparelho para abrir sem internet (os dados não passam por ele)
+- `icones/icone.svg`: o ícone em vetor
+- `dados-exemplo.json`, `dados-modelo.json`: o exemplo e a forma vazia
