@@ -1,0 +1,245 @@
+{
+  "v": 2,
+  "rev": 0,
+  "atualizado": "25/11/2026",
+  "taxaLoja": 0.3,
+  "cfg": {
+    "titulo": "Estoque Geleias e Granolas",
+    "local": "Exemplo com dados inventados · revenda Rita",
+    "dono": "Rita",
+    "parceiro": "Tomás",
+    "rodape": "Dados de exemplo, todos inventados. Troque pelos seus em Importar dados.",
+    "chave": "exemplo"
+  },
+  "linhas": {
+    "geleia": {
+      "nome": "Geleia",
+      "desc": "pote de vidro, frutas da roça",
+      "peso": "240 g",
+      "custo": 9,
+      "adesivo": 0.5,
+      "vista": 13,
+      "consig": 14,
+      "consumidor": 20,
+      "compra": 0,
+      "cota": 2,
+      "validade": "2027-04-30"
+    },
+    "granola": {
+      "nome": "Granola",
+      "desc": "pacote kraft",
+      "peso": "300 g",
+      "custo": 11,
+      "adesivo": 0,
+      "vista": 15,
+      "consig": 16,
+      "consumidor": 24,
+      "compra": 0,
+      "cota": 1,
+      "validade": null
+    }
+  },
+  "itens": [
+    {
+      "k": "gam",
+      "linha": "geleia",
+      "nome": "Amora",
+      "curto": "amora",
+      "rot": "amora"
+    },
+    {
+      "k": "ggo",
+      "linha": "geleia",
+      "nome": "Goiaba",
+      "curto": "goiaba",
+      "rot": "goiaba"
+    },
+    {
+      "k": "gtr",
+      "linha": "granola",
+      "nome": "Tradicional",
+      "curto": "tradicional",
+      "rot": "tradicional"
+    }
+  ],
+  "lojas": [
+    {
+      "id": "emporio",
+      "nome": "Empório da Ponte",
+      "termos": "loja fica com 30% da prateleira",
+      "preco": {
+        "geleia": {
+          "rec": 14,
+          "prat": 20
+        },
+        "granola": {
+          "rec": 16,
+          "prat": 24
+        }
+      }
+    },
+    {
+      "id": "praca",
+      "nome": "Mercadinho da Praça",
+      "termos": "paga no fim do mês",
+      "preco": {
+        "geleia": {
+          "rec": 13.5,
+          "prat": 19,
+          "aprox": true
+        }
+      }
+    },
+    {
+      "id": "sereno",
+      "nome": "Café Sereno",
+      "termos": "",
+      "preco": {}
+    }
+  ],
+  "mov": [
+    {
+      "id": "x01",
+      "d": "2026-11-03",
+      "t": "dia",
+      "txt": "Chegada da primeira remessa"
+    },
+    {
+      "id": "x02",
+      "d": "2026-11-03",
+      "t": "entrada",
+      "it": {
+        "gam": 12,
+        "ggo": 12,
+        "gtr": 10
+      }
+    },
+    {
+      "id": "x03",
+      "d": "2026-11-05",
+      "t": "entrega",
+      "loja": "emporio",
+      "it": {
+        "gam": 4,
+        "ggo": 4,
+        "gtr": 4
+      },
+      "rep": false
+    },
+    {
+      "id": "x04",
+      "d": "2026-11-05",
+      "t": "entrega",
+      "loja": "praca",
+      "it": {
+        "gam": 3,
+        "ggo": 3
+      },
+      "rep": false
+    },
+    {
+      "id": "x05",
+      "d": "2026-11-06",
+      "t": "cortesia",
+      "it": {
+        "ggo": 1
+      }
+    },
+    {
+      "id": "x06",
+      "d": "2026-11-08",
+      "t": "amostra",
+      "it": {
+        "gtr": 1
+      },
+      "v": 11
+    },
+    {
+      "id": "x07",
+      "d": "2026-11-10",
+      "t": "nota",
+      "loja": "sereno",
+      "st": "voltar",
+      "txt": "dono volta de viagem dia 20"
+    },
+    {
+      "id": "x08",
+      "d": "2026-11-10",
+      "t": "nota",
+      "pend": true,
+      "txt": "levar etiqueta nova da granola"
+    },
+    {
+      "id": "x09",
+      "d": "2026-11-19",
+      "t": "dia",
+      "txt": "Vistoria nas lojas"
+    },
+    {
+      "id": "x10",
+      "d": "2026-11-19",
+      "t": "venda",
+      "loja": "emporio",
+      "it": {
+        "gam": 2,
+        "ggo": 1
+      },
+      "pu": {
+        "geleia": 14
+      },
+      "v": 42,
+      "cont": true
+    },
+    {
+      "id": "x11",
+      "d": "2026-11-19",
+      "t": "venda",
+      "loja": "emporio",
+      "it": {
+        "gtr": 1
+      },
+      "pu": {
+        "granola": 16
+      },
+      "v": 16,
+      "cont": true
+    },
+    {
+      "id": "x12",
+      "d": "2026-11-19",
+      "t": "venda",
+      "loja": "praca",
+      "it": {
+        "gam": 1,
+        "ggo": 2
+      },
+      "pu": {
+        "geleia": 13.5
+      },
+      "v": 40.5,
+      "cont": true
+    },
+    {
+      "id": "x13",
+      "d": "2026-11-19",
+      "t": "pagamento",
+      "loja": "emporio",
+      "v": 42
+    },
+    {
+      "id": "x14",
+      "d": "2026-11-22",
+      "t": "direta",
+      "it": {
+        "gam": 1
+      },
+      "v": 20
+    },
+    {
+      "id": "x15",
+      "d": "2026-11-25",
+      "t": "repasse",
+      "v": 40
+    }
+  ]
+}

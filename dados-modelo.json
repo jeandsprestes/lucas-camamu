@@ -1,0 +1,40 @@
+{
+  "v": 2,
+  "rev": 0,
+  "atualizado": "",
+  "taxaLoja": 0,
+  "cfg": {
+    "titulo": "",
+    "local": "",
+    "dono": "",
+    "parceiro": "",
+    "rodape": "",
+    "chave": "meu-estoque"
+  },
+  "linhas": {
+    "linha1": {
+      "nome": "",
+      "desc": "",
+      "peso": "",
+      "custo": 0,
+      "adesivo": 0,
+      "vista": 0,
+      "consig": 0,
+      "consumidor": 0,
+      "compra": 0,
+      "cota": 0,
+      "validade": ""
+    }
+  },
+  "itens": [
+    {
+      "k": "i1",
+      "linha": "linha1",
+      "nome": "",
+      "curto": "",
+      "rot": ""
+    }
+  ],
+  "lojas": [],
+  "mov": []
+}
