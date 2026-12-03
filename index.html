@@ -4,21 +4,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style id="css">
 :root{
-  --ground:#F6F4F1; --surface:#FFFFFF; --ink:#241B16; --muted:#76685F; --line:#E3DCD5;
-  --accent:#A9561F; --accent-soft:#F3E4D8; --leaf:#4F6B3E; --leaf-soft:#E3EBDB;
+  --ground:#E8E2DA; --surface:#FFFFFF; --ink:#241B16; --muted:#62554C; --line:#CFC4B8;
+  --field:#FFFFFF; --field-line:#857769; --chip:#F4F0EA;
+  --accent:#984A17; --accent-soft:#F3E4D8; --leaf:#4F6B3E; --leaf-soft:#E3EBDB;
   --warn:#9A5B00; --warn-soft:#FBEBCF; --no:#8E3B34; --no-soft:#F5DEDB; --on-accent:#FFFFFF;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --ground:#161210; --surface:#201A16; --ink:#F0E9E3; --muted:#A5968B; --line:#382E27;
+    --ground:#161210; --surface:#201A16; --ink:#F0E9E3; --muted:#A5968B; --line:#4A3E35; --field:#120E0C; --field-line:#8A7A6D; --chip:#2A221D;
     --accent:#E08A52; --accent-soft:#3A2518; --leaf:#9DBB84; --leaf-soft:#243020;
     --warn:#F0B35A; --warn-soft:#3A2A10; --no:#E8948B; --no-soft:#3A1E1B; --on-accent:#1A120D;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --ground:#161210; --surface:#201A16; --ink:#F0E9E3; --muted:#A5968B; --line:#382E27;
+  --ground:#161210; --surface:#201A16; --ink:#F0E9E3; --muted:#A5968B; --line:#4A3E35; --field:#120E0C; --field-line:#8A7A6D; --chip:#2A221D;
   --accent:#E08A52; --accent-soft:#3A2518; --leaf:#9DBB84; --leaf-soft:#243020;
   --warn:#F0B35A; --warn-soft:#3A2A10; --no:#E8948B; --no-soft:#3A1E1B; --on-accent:#1A120D;
 }
@@ -86,7 +87,7 @@ td small,td .de{display:block;color:var(--muted);font-size:12.5px;font-weight:40
 footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
 .owner-only{display:none}
 .is-owner .owner-only{display:inline-block}
-.mini{border:1px solid var(--line);background:var(--ground);color:var(--ink);border-radius:999px;padding:3px 10px;font:500 12.5px/1.4 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.mini{border:1px solid var(--field-line);background:var(--chip);color:var(--ink);border-radius:999px;padding:3px 10px;font:500 12.5px/1.4 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;border:0;border-radius:999px;padding:15px 22px;font:600 15px/1 "IBM Plex Sans",system-ui,sans-serif;background:var(--accent);color:var(--on-accent);box-shadow:0 8px 24px rgba(30,18,10,.25);cursor:pointer;display:flex;gap:8px;align-items:center}
 .fab .cnt{background:var(--on-accent);color:var(--accent);border-radius:999px;min-width:22px;padding:3px 6px;font-size:12.5px;text-align:center}
 dialog.app{border:0;padding:0;width:min(580px,100%);max-width:100%;max-height:92vh;margin:auto auto 0;border-radius:16px 16px 0 0;background:var(--surface);color:var(--ink)}
@@ -97,11 +98,11 @@ dialog.app::backdrop{background:rgba(20,14,10,.5)}
 .app-top h2{font-size:22px}
 .x{border:0;background:none;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{border:1px solid var(--line);background:var(--ground);color:var(--ink);border-radius:999px;padding:8px 13px;font:500 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
+.seg button{border:1px solid var(--field-line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 13px;font:500 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .fld{display:grid;gap:6px}
 .lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.app input[type=text],.app input[type=date],.app input[type=number],.app input[type=tel],.app textarea,.app select{font:16px/1.3 "IBM Plex Sans",system-ui,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--ground);color:var(--ink);width:100%}
+.app input[type=text],.app input[type=date],.app input[type=number],.app input[type=tel],.app textarea,.app select{font:16px/1.3 "IBM Plex Sans",system-ui,sans-serif;padding:10px;border:1px solid var(--field-line);border-radius:8px;background:var(--field);color:var(--ink);width:100%}
 .app textarea{min-height:76px;resize:vertical}
 .qrows{display:grid}
 .qrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -109,7 +110,7 @@ dialog.app::backdrop{background:rgba(20,14,10,.5)}
 .qrow small{display:block;color:var(--muted);font-size:12.5px}
 .qrow .calc{color:var(--accent);font-weight:500}
 .step{display:flex;align-items:center;gap:6px}
-.step button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--ground);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.step button{width:40px;height:40px;border-radius:8px;border:1px solid var(--field-line);background:var(--chip);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 .step input{width:60px;text-align:center}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .draft{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -118,7 +119,7 @@ dialog.app::backdrop{background:rgba(20,14,10,.5)}
 .draft button{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .btn{border:0;border-radius:10px;padding:13px 18px;font:600 15px/1 "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;background:var(--accent);color:var(--on-accent)}
-.btn.sec{background:var(--ground);color:var(--ink);border:1px solid var(--line)}
+.btn.sec{background:var(--chip);color:var(--ink);border:1px solid var(--field-line)}
 .btn:disabled{opacity:.5;cursor:default}
 .err{color:var(--no);font-size:14px;margin:0}
 .msg{color:var(--muted);font-size:13.5px;margin:0}
@@ -138,13 +139,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 table.vtab{min-width:0}
 .vtab th,.vtab td{padding:6px 4px}
 .vtab th:first-child,.vtab td:first-child{padding-left:0}
-.vtab input{width:60px;font:16px/1.2 "IBM Plex Sans",system-ui,sans-serif;padding:8px 6px;border:1px solid var(--line);border-radius:8px;background:var(--ground);color:var(--ink);text-align:center}
+.vtab input{width:60px;font:16px/1.2 "IBM Plex Sans",system-ui,sans-serif;padding:8px 6px;border:1px solid var(--field-line);border-radius:8px;background:var(--field);color:var(--ink);text-align:center}
 .vin{display:none}
 .is-owner .vin{display:table-cell}
 .vown{display:none}
 .is-owner .vown{display:flex}
 .vpag{align-items:center;gap:10px;font-size:14px}
-.vpag input{width:110px;font:16px/1.2 "IBM Plex Sans",system-ui,sans-serif;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--ground);color:var(--ink)}
+.vpag input{width:110px;font:16px/1.2 "IBM Plex Sans",system-ui,sans-serif;padding:8px;border:1px solid var(--field-line);border-radius:8px;background:var(--field);color:var(--ink)}
 .pendv{margin:0;font-size:13.5px;color:var(--warn)}
 #vist-msg:empty{display:none}
 .vcard .preco{margin:0;font-size:14px;line-height:1.45}
@@ -164,10 +165,14 @@ table.vtab{min-width:0}
 .link{border:0;background:none;color:var(--muted);font:12px/1.4 "IBM Plex Sans",system-ui,sans-serif;text-decoration:underline;cursor:pointer;opacity:.75;padding:4px 6px}
 footer .zerar{margin:16px 0 0;text-align:center}
 .grid2{align-items:end}
+.cmbox{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--ground)}
+.cmbox .calc{margin:0;color:var(--accent);font-size:13.5px;font-weight:500}
+.app input::placeholder{color:var(--muted);opacity:.8}
+.chk input{accent-color:var(--accent)}
 footer .dados{margin-top:12px;justify-content:center;flex-wrap:wrap}
 </style>
 <div id="root"></div>
-<script type="application/json" id="state">{"v":2,"rev":0,"atualizado":"25/11/2026","taxaLoja":0.3,"cfg":{"titulo":"Estoque Geleias e Granolas","local":"Exemplo com dados inventados · revenda Rita","dono":"Rita","parceiro":"Tomás","rodape":"Dados de exemplo, todos inventados. Para começar do zero com os seus, use “zerar o app”, aqui embaixo.","chave":"exemplo"},"linhas":{"geleia":{"nome":"Geleia","desc":"pote de vidro, frutas da roça","peso":"240 g","custo":9,"adesivo":0.5,"vista":13,"consig":14,"consumidor":20,"compra":0,"cota":2,"validade":"2027-04-30"},"granola":{"nome":"Granola","desc":"pacote kraft","peso":"300 g","custo":11,"adesivo":0,"vista":15,"consig":16,"consumidor":24,"compra":0,"cota":1,"validade":null}},"itens":[{"k":"gam","linha":"geleia","nome":"Amora","curto":"amora","rot":"amora"},{"k":"ggo","linha":"geleia","nome":"Goiaba","curto":"goiaba","rot":"goiaba"},{"k":"gtr","linha":"granola","nome":"Tradicional","curto":"tradicional","rot":"tradicional"}],"lojas":[{"id":"emporio","nome":"Empório da Ponte","termos":"loja fica com 30% da prateleira","preco":{"geleia":{"rec":14,"prat":20},"granola":{"rec":16,"prat":24}}},{"id":"praca","nome":"Mercadinho da Praça","termos":"paga no fim do mês","preco":{"geleia":{"rec":13.5,"prat":19,"aprox":true}}},{"id":"sereno","nome":"Café Sereno","termos":"","preco":{}}],"mov":[{"id":"x01","d":"2026-11-03","t":"dia","txt":"Chegada da primeira remessa"},{"id":"x02","d":"2026-11-03","t":"entrada","it":{"gam":12,"ggo":12,"gtr":10}},{"id":"x03","d":"2026-11-05","t":"entrega","loja":"emporio","it":{"gam":4,"ggo":4,"gtr":4},"rep":false},{"id":"x04","d":"2026-11-05","t":"entrega","loja":"praca","it":{"gam":3,"ggo":3},"rep":false},{"id":"x05","d":"2026-11-06","t":"cortesia","it":{"ggo":1}},{"id":"x06","d":"2026-11-08","t":"amostra","it":{"gtr":1},"v":11},{"id":"x07","d":"2026-11-10","t":"nota","loja":"sereno","st":"voltar","txt":"dono volta de viagem dia 20"},{"id":"x08","d":"2026-11-10","t":"nota","pend":true,"txt":"levar etiqueta nova da granola"},{"id":"x09","d":"2026-11-19","t":"dia","txt":"Vistoria nas lojas"},{"id":"x10","d":"2026-11-19","t":"venda","loja":"emporio","it":{"gam":2,"ggo":1},"pu":{"geleia":14},"v":42,"cont":true},{"id":"x11","d":"2026-11-19","t":"venda","loja":"emporio","it":{"gtr":1},"pu":{"granola":16},"v":16,"cont":true},{"id":"x12","d":"2026-11-19","t":"venda","loja":"praca","it":{"gam":1,"ggo":2},"pu":{"geleia":13.5},"v":40.5,"cont":true},{"id":"x13","d":"2026-11-19","t":"pagamento","loja":"emporio","v":42},{"id":"x14","d":"2026-11-22","t":"direta","it":{"gam":1},"v":20},{"id":"x15","d":"2026-11-25","t":"repasse","v":40}]}</script>
+<script type="application/json" id="state">{"v":2,"rev":0,"atualizado":"25/11/2026","taxaLoja":0,"cfg":{"titulo":"Estoque Geleias e Granolas","local":"Exemplo com dados inventados · revenda Rita","dono":"Rita","parceiro":"Tomás","rodape":"Dados de exemplo, todos inventados. Para começar do zero com os seus, use “zerar o app”, aqui embaixo.","chave":"exemplo"},"linhas":{"geleia":{"nome":"Geleia","desc":"pote de vidro, frutas da roça","peso":"240 g","custo":9,"adesivo":0.5,"vista":13,"consig":14,"consumidor":20,"compra":0,"cota":2,"validade":"2027-04-30"},"granola":{"nome":"Granola","desc":"pacote kraft","peso":"300 g","custo":11,"adesivo":0,"vista":15,"consig":16,"consumidor":24,"compra":0,"cota":1,"validade":null}},"itens":[{"k":"gam","linha":"geleia","nome":"Amora","curto":"amora","rot":"amora"},{"k":"ggo","linha":"geleia","nome":"Goiaba","curto":"goiaba","rot":"goiaba"},{"k":"gtr","linha":"granola","nome":"Tradicional","curto":"tradicional","rot":"tradicional"}],"lojas":[{"id":"emporio","nome":"Empório da Ponte","termos":"paga na vistoria","preco":{"geleia":{"modo":"prat","pct":30,"prat":20,"rec":14},"granola":{"modo":"acresc","pct":50,"rec":16,"prat":24}}},{"id":"praca","nome":"Mercadinho da Praça","termos":"paga no fim do mês","preco":{"geleia":{"modo":"acresc","pct":40,"rec":13.5,"prat":18.9}}},{"id":"sereno","nome":"Café Sereno","termos":"","preco":{}},{"id":"quitanda","nome":"Quitanda Boa Vista","termos":"paga na entrega","preco":{"geleia":{"modo":"compra","rec":13,"prat":null}}}],"mov":[{"id":"x01","d":"2026-11-03","t":"dia","txt":"Chegada da primeira remessa"},{"id":"x02","d":"2026-11-03","t":"entrada","it":{"gam":12,"ggo":12,"gtr":10}},{"id":"x03","d":"2026-11-05","t":"entrega","loja":"emporio","it":{"gam":4,"ggo":4,"gtr":4},"rep":false},{"id":"x04","d":"2026-11-05","t":"entrega","loja":"praca","it":{"gam":3,"ggo":3},"rep":false},{"id":"x05","d":"2026-11-06","t":"cortesia","it":{"ggo":1}},{"id":"x06","d":"2026-11-08","t":"amostra","it":{"gtr":1},"v":11},{"id":"x07","d":"2026-11-10","t":"nota","loja":"sereno","st":"voltar","txt":"dono volta de viagem dia 20"},{"id":"x08","d":"2026-11-10","t":"nota","pend":true,"txt":"levar etiqueta nova da granola"},{"id":"x09","d":"2026-11-19","t":"dia","txt":"Vistoria nas lojas"},{"id":"x10","d":"2026-11-19","t":"venda","loja":"emporio","it":{"gam":2,"ggo":1},"pu":{"geleia":14},"v":42,"cont":true},{"id":"x11","d":"2026-11-19","t":"venda","loja":"emporio","it":{"gtr":1},"pu":{"granola":16},"v":16,"cont":true},{"id":"x12","d":"2026-11-19","t":"venda","loja":"praca","it":{"gam":1,"ggo":2},"pu":{"geleia":13.5},"v":40.5,"cont":true},{"id":"x13","d":"2026-11-19","t":"pagamento","loja":"emporio","v":42},{"id":"x14","d":"2026-11-22","t":"direta","it":{"gam":1},"v":20},{"id":"x15","d":"2026-11-25","t":"repasse","v":40},{"id":"x16","d":"2026-11-24","t":"compraloja","loja":"quitanda","it":{"gam":2,"ggo":2},"pu":{"geleia":13},"v":52},{"id":"x17","d":"2026-11-24","t":"pagamento","loja":"quitanda","v":52}]}</script>
 <script id="app">
 (() => {
 "use strict";
@@ -181,7 +186,7 @@ function ENGINE(){
   const dCurto = iso => { const p = iso.split("-"); return p[2] + "/" + p[1]; };
   const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
   const ponto = s => /[.!?]$/.test(s) ? s : s + ".";
-  const LOJA_T = ["venda", "conf", "entrega", "pagamento", "preco", "loja", "nota"];
+  const LOJA_T = ["venda", "conf", "entrega", "pagamento", "preco", "loja", "nota", "compraloja"];
   const quem = S => (S.cfg && S.cfg.dono) || "Eu", parc = S => (S.cfg && S.cfg.parceiro) || "Fornecedor";
 
   function qtdTxt(S, q){
@@ -206,7 +211,7 @@ function ENGINE(){
     const L = id => {
       let x = lojas.get(id);
       if (!x){ x = {id, nome:id, termos:"", preco:{}, status:"contato", statusObs:""}; lojas.set(id, x); }
-      if (!x.est){ x.est = z(); x.ent = z(); x.vend = z(); x.valor = 0; x.valorLin = {}; x.pago = 0; x.enzo = 0; x.conf = {}; }
+      if (!x.est){ x.est = z(); x.ent = z(); x.vend = z(); x.cp = z(); x.valor = 0; x.valorLin = {}; x.pago = 0; x.enzo = 0; x.conf = {}; }
       return x;
     };
     for (const l of S.lojas){ const x = L(l.id); x.nome = l.nome; x.termos = l.termos || ""; x.preco = JSON.parse(JSON.stringify(l.preco || {})); }
@@ -227,7 +232,7 @@ function ENGINE(){
         case "avulsa": each((k, n) => { it.avul[k] += n; it.vend[k] += n; it.casa[k] -= n; }); compras.push(e); break;
         case "comeu": each((k, n) => { it.comp[k] += n; it.casa[k] -= n; }); compras.push(e); break;
         case "loja": { const x = L(e.loja); if (e.nome) x.nome = e.nome; if (e.termos != null) x.termos = e.termos; if (e.preco) Object.assign(x.preco, e.preco); break; }
-        case "preco": { const x = L(e.loja); x.preco[e.linha] = {rec:e.rec, prat:e.prat}; break; }
+        case "preco": { const x = L(e.loja); x.preco[e.linha] = e.modo ? {rec:e.rec, prat:e.prat, modo:e.modo, pct:e.pct} : {rec:e.rec, prat:e.prat}; break; }
         case "entrega": { const x = L(e.loja); each((k, n) => { it.casa[k] -= n; it.lojas[k] += n; x.est[k] += n; x.ent[k] += n; }); x.status = "ativa"; x.statusObs = ""; break; }
         case "venda": {
           const x = L(e.loja), [c, a] = custoDe();
@@ -238,6 +243,13 @@ function ENGINE(){
           });
           const enzo = c + (e.v - c - a) / 2;
           x.valor += e.v; x.enzo += enzo; vendas.push({e, enzo});
+          break;
+        }
+        case "compraloja": {   // a loja comprou: vira venda na hora da entrega
+          const x = L(e.loja), [c, a] = custoDe();
+          each((k, n) => { const l = lin(k); it.casa[k] -= n; it.vend[k] += n; x.vend[k] += n; x.cp[k] += n; x.valorLin[l] = (x.valorLin[l] || 0) + n * ((e.pu && e.pu[l]) || 0); });
+          const enzo = c + (e.v - c - a) / 2;
+          x.valor += e.v; x.enzo += enzo; vendas.push({e, enzo}); x.status = "ativa"; x.statusObs = "";
           break;
         }
         case "conf": { const x = L(e.loja); x.conf[e.linha] = e.d; break; }
@@ -289,13 +301,23 @@ function ENGINE(){
     };
   }
 
+  const pctTxt = v => String(r2(v)).replace(".", ",") + "%";
+  // o combinado de um produto com uma loja, em palavras
+  function combDesc(S, p){
+    if (p.modo === "compra") return "a loja compra a " + brl(p.rec);
+    if (p.modo === "prat") return "prateleira " + brl(p.prat) + ", a loja fica com " + pctTxt(p.pct) + ": " + esc(quem(S)) + " recebe " + brl(p.rec);
+    if (p.modo === "acresc") return esc(quem(S)) + " recebe " + brl(p.rec) + " e a loja acrescenta " + pctTxt(p.pct) + ": prateleira " + brl(p.prat);
+    return esc(quem(S)) + " recebe " + brl(p.rec) + (p.prat ? ", prateleira " + brl(p.prat) : "");
+  }
+
   function parteLoja(S, e){
     switch (e.t){
       case "venda": return "vendeu " + qtdTxt(S, e.it) + (e.cont ? ", pela contagem da prateleira" : "");
       case "conf": return "nenhum " + S.linhas[e.linha].nome + " vendido";
       case "entrega": return e.rep ? "reposto com " + qtdTxt(S, e.it) : "recebeu " + qtdTxt(S, e.it) + " em consignado";
       case "pagamento": return "pagou " + brl(e.v);
-      case "preco": return "novo preço do " + S.linhas[e.linha].nome + ": " + esc(quem(S)) + " recebe " + brl(e.rec) + (e.prat ? ", prateleira " + brl(e.prat) : "");
+      case "preco": return "novo combinado do " + S.linhas[e.linha].nome + ": " + combDesc(S, e);
+      case "compraloja": return "comprou " + qtdTxt(S, e.it) + " (" + brl(e.v) + ")";
       case "loja": return "loja cadastrada";
       case "nota": return e.txt ? esc(e.txt) : "";
     }
@@ -342,7 +364,7 @@ function ENGINE(){
       const seg = new Map(), gerais = [], pend = [];
       let vendasDia = 0, pagosDia = 0;
       for (const e of evs){
-        if (e.t === "venda") vendasDia += e.v;
+        if (e.t === "venda" || e.t === "compraloja") vendasDia += e.v;
         if (e.t === "pagamento") pagosDia += e.v;
         if (e.pend){ pend.push(esc(e.txt) + (C.feitos.has(e.id) ? ' <span class="feito">(feito)</span>' : "")); continue; }
         if (e.loja && LOJA_T.includes(e.t)){
@@ -402,7 +424,7 @@ function ENGINE(){
     return out;
   }
 
-  return {r2, brl, esc, dBR, dCurto, cap, ponto, qtdTxt, calc, parteLoja, linhaGeral, descreve, relatorio, resumoVistoria};
+  return {r2, brl, esc, dBR, dCurto, cap, ponto, qtdTxt, calc, combDesc, parteLoja, linhaGeral, descreve, relatorio, resumoVistoria};
 }
 //@engine-end
 
@@ -452,7 +474,7 @@ function resumoVistHtml(R, avisos){
   if (R.faltam.length) av.push("Conte também: " + R.faltam.join(", ") + "." + trava);
   if (R.conferir) av.push("Algum sabor tem mais do que deveria ter. Confira a contagem." + trava);
   if (R.invalido) av.push("Há contagem que não é um número inteiro." + trava);
-  if (R.semPreco.length) av.push("Sem preço combinado para " + R.semPreco.join(", ") + ". Cadastre em Registrar › Mais… › Mudar preço." + trava);
+  if (R.semPreco.length) av.push("Sem preço combinado para " + R.semPreco.join(", ") + ". Cadastre em Registrar › Mais… › Mudar combinado." + trava);
   const fica = R.fica;
   return '<div class="l"><span>Vendeu nesta vistoria</span><b>' + brl(R.vendas) + "</b></div>" +
     (det.length ? "<small>" + det.join("<br>") + "</small>" : "") +
@@ -477,7 +499,7 @@ function vistoriaHtml(C){
   let totDev = 0;
   const cards = ativas.map(x => {
     const ls = Object.keys(S.linhas).filter(l => somaK(x.ent, l) > 0);
-    const comb = ls.map(l => { const p = x.preco[l] || {}; return "<b>" + esc(S.linhas[l].nome) + ":</b> " + (p.rec ? brl(p.rec) + " por unidade vendida" : "sem preço combinado") + (p.prat ? " · prateleira " + (p.aprox ? "≈ " : "") + brl(p.prat) : ""); }).join("<br>");
+    const comb = ls.map(l => { const p = x.preco[l] || {}; return "<b>" + esc(S.linhas[l].nome) + ":</b> " + (p.rec ? (p.modo ? E.combDesc(S, p) : brl(p.rec) + " por unidade vendida" + (p.prat ? " · prateleira " + (p.aprox ? "≈ " : "") + brl(p.prat) : "")) : "sem preço combinado"); }).join("<br>");
     const rows = ls.map(l => itensDe(l).filter(i => x.ent[i.k] > 0).map(i => {
       totDev += x.est[i.k];
       const id = x.id + "-" + i.k, nome = S.linhas[l].nome + " " + i.curto;
@@ -540,13 +562,13 @@ function render(){
   let tEnt = 0, tVend = 0, tVal = 0;
   for (const x of lv){
     for (const l of Object.keys(lin)){
-      const ent = tot(x.ent, l); if (!ent) continue;
+      const cpL = tot(x.cp, l), ent = tot(x.ent, l) + cpL; if (!ent) continue;
       const vend = tot(x.vend, l), est = tot(x.est, l), cf = x.conf[l], p = x.preco[l] || {};
       const det = itensDe(l).length > 1 ? itensDe(l).map(i => x.est[i.k] + " " + i.curto).join(" · ") : "";
       const val = x.valorLin[l] || 0;
       tEnt += ent; tVend += vend; tVal += val;
       linhasLoja.push("<tr><td>" + esc(x.nome) + "</td><td>" + lin[l].nome + "</td><td class=\"r\">" + ent + "</td>" +
-        '<td class="r">' + (cf ? vend + "<small>conferido em " + dCurto(cf) + "</small>" : NC) + "</td>" +
+        '<td class="r">' + (cf || cpL ? vend + "<small>" + (cpL ? "a loja comprou " + cpL + (cf ? " · " : "") : "") + (cf ? "conferido em " + dCurto(cf) : "") + "</small>" : NC) + "</td>" +
         '<td class="r">' + est + (det ? "<small>" + det + "</small>" : "") + "</td>" +
         '<td class="r">' + (p.rec ? brl(p.rec) : "—") + '</td><td class="r">' + (p.prat ? (p.aprox ? "≈ " : "") + brl(p.prat) : "—") + "</td>" +
         '<td class="r">' + (val ? brl(val) : "—") + "</td></tr>");
@@ -594,7 +616,7 @@ function render(){
   // vendas
   const vendasRows = C.vendas.slice().reverse().map(v => {
     const st = v.status, cls = st === "recebido" ? "ok" : "warn";
-    return '<tr><td class="num">' + dCurto(v.e.d) + "</td><td>" + esc(C.lojas.get(v.e.loja).nome) + "</td><td>" + E.qtdTxt(S, v.e.it) + (v.e.cont ? "<small>pela contagem da prateleira</small>" : "") + '</td><td class="r">' + brl(v.e.v) + '</td><td><span class="chip ' + cls + '">' + st + "</span></td></tr>";
+    return '<tr><td class="num">' + dCurto(v.e.d) + "</td><td>" + esc(C.lojas.get(v.e.loja).nome) + "</td><td>" + E.qtdTxt(S, v.e.it) + (v.e.cont ? "<small>pela contagem da prateleira</small>" : v.e.t === "compraloja" ? "<small>a loja comprou</small>" : "") + '</td><td class="r">' + brl(v.e.v) + '</td><td><span class="chip ' + cls + '">' + st + "</span></td></tr>";
   });
   const tVendas = tabela([["Data"], ["Loja"], ["Produto"], ["Valor", 1], ["Situação"]], vendasRows, "Nenhuma venda conferida ainda.",
     vendasRows.length ? '<tr><td>Total</td><td></td><td></td><td class="r">' + brl(C.vendas.reduce((s, v) => s + v.e.v, 0)) + "</td><td></td></tr>" : "");
@@ -613,12 +635,12 @@ function render(){
   const comp = [], ctot = {};
   for (const x of lv){
     for (const l of Object.keys(lin)){
-      const ent = tot(x.ent, l), p = x.preco[l]; if (!ent || !p) continue;
-      const c = lin[l];
-      comp.push("<tr><td>" + esc(x.nome) + "</td><td>" + c.nome + '</td><td class="r">' + ent + '</td><td class="r">' + brl(p.rec) + '<span class="de">combinado ' + brl(c.consig) + '</span></td><td class="r">' + dif(p.rec - c.consig) + "</td>" +
+      const ent = tot(x.ent, l) + tot(x.cp, l), p = x.preco[l]; if (!ent || !p) continue;
+      const c = lin[l], ref = p.modo === "compra" ? c.vista : c.consig;
+      comp.push("<tr><td>" + esc(x.nome) + "</td><td>" + c.nome + '</td><td class="r">' + ent + '</td><td class="r">' + brl(p.rec) + '<span class="de">' + (p.modo === "compra" ? "à vista " : "combinado ") + brl(ref) + '</span></td><td class="r">' + dif(p.rec - ref) + "</td>" +
         '<td class="r">' + (p.prat ? (p.aprox ? "≈ " : "") + brl(p.prat) : "—") + '<span class="de">sugerido ' + brl(c.consumidor) + '</span></td><td class="r">' + (p.prat ? dif(p.prat - c.consumidor) : "—") + "</td></tr>");
       ctot[l] = ctot[l] || {q:0, comb:0, efet:0};
-      ctot[l].q += ent; ctot[l].comb += ent * c.consig; ctot[l].efet += ent * p.rec;
+      ctot[l].q += ent; ctot[l].comb += ent * ref; ctot[l].efet += ent * p.rec;
     }
   }
   const T = Object.values(ctot).reduce((a, x) => ({q:a.q + x.q, comb:a.comb + x.comb, efet:a.efet + x.efet}), {q:0, comb:0, efet:0});
@@ -683,8 +705,8 @@ const strip = h => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt
 
 const novaVazia = () => { const n = {nome:"", termos:""}; for (const l of LIN){ n["rec_" + l] = ""; n["prat_" + l] = ""; } return n; };
 const TIPOS = [["conf", "Conferi uma loja"], ["entrega", "Repus / entreguei"], ["pagamento", "Loja pagou"], ["consumo", "Comi / comprei"], ["nota", "Nota"], ["mais", "Mais…"], ["cad", "Cadastros"]];
-const MAIS = [["amostra", "Amostra para lojista"], ["entrada", "Chegou mercadoria de " + parc()], ["direta", "Venda direta"], ["repasse", "Paguei " + parc()], ["ajuste", "Ajuste de estoque"], ["preco", "Mudar preço numa loja"], ["dia", "Título do dia"]];
-const F = {cad:"produto", c:{}, tipo:"conf", sub:"amostra", loja:null, linha:null, modo:"cont", q:{}, v:"", txt:"", pend:false, st:"", porJean:true, rec:"", prat:"", nova:novaVazia()};
+const MAIS = [["amostra", "Amostra para lojista"], ["entrada", "Chegou mercadoria de " + parc()], ["direta", "Venda direta"], ["repasse", "Paguei " + parc()], ["ajuste", "Ajuste de estoque"], ["preco", "Mudar combinado de uma loja"], ["dia", "Título do dia"]];
+const F = {cad:"produto", c:{}, cm:{}, pagou:true, tipo:"conf", sub:"amostra", loja:null, linha:null, modo:"cont", q:{}, v:"", txt:"", pend:false, st:"", porJean:true, rec:"", prat:"", nova:novaVazia()};
 let dlg, fab, erro = "", aviso = "", avisar = true, podeJulius = "…", salvando = false, copiaTxt = "", montado = false, abrirApp = null;
 
 function docFor(st){
@@ -704,6 +726,7 @@ function stepper(k, val, label, sub, reg){
 }
 function calcTxt(reg, val){ return F.modo === "cont" ? "vendeu " + (reg - val) : "fica " + (reg - val); }
 function qtdTodos(Cp, limite){
+  if (!S.itens.length) return '<div class="fld"><span class="lbl">Quantidades</span><p class="msg">Nenhum produto cadastrado ainda. Cadastre o primeiro para poder registrar quantidades.</p><div class="btns"><button type="button" class="btn" data-irprod>Cadastrar produto</button></div></div>';
   return '<div class="fld"><span class="lbl">Quantidades</span><div class="qrows">' + S.itens.map(i => stepper(i.k, F.q[i.k], esc(S.linhas[i.linha].nome + " " + i.curto), limite ? "em casa: " + Cp.it.casa[i.k] : "")).join("") + "</div></div>";
 }
 
@@ -713,7 +736,7 @@ function formHtml(){
   const comEstoque = lv.filter(x => LIN.some(l => somaK(x.ent, l) > 0));
   let h = "";
   if (T === "conf"){
-    h += '<div class="fld"><span class="lbl">Loja</span>' + lojaChips(comEstoque, F.loja) + "</div>";
+    h += '<div class="fld"><span class="lbl">Loja</span>' + (comEstoque.length ? lojaChips(comEstoque, F.loja) : '<p class="msg">Nenhuma loja com produto em consignado ainda. Use “Repus / entreguei”.</p>') + "</div>";
     if (F.loja){
       const x = Cp.lojas.get(F.loja), ls = LIN.filter(l => somaK(x.ent, l) > 0);
       if (!F.linha || !ls.includes(F.linha)) F.linha = ls[0];
@@ -733,10 +756,15 @@ function formHtml(){
     if (F.loja === "__nova"){
       const n = F.nova;
       h += '<div class="fld"><span class="lbl">Nome da loja</span><input type="text" id="nv-nome" value="' + esc(n.nome) + '"></div>';
-      h += '<div class="fld"><span class="lbl">Combinado com a loja</span><input type="text" id="nv-termos" placeholder="ex.: loja fica com 30% da prateleira" value="' + esc(n.termos) + '"></div>';
-      for (const l of LIN) h += '<div class="grid2"><div class="fld"><span class="lbl">' + esc(S.linhas[l].nome) + ': ' + esc(quem()) + ' recebe</span><input type="text" inputmode="decimal" id="nv-rec_' + l + '" value="' + esc(n["rec_" + l]) + '"></div><div class="fld"><span class="lbl">Prateleira</span><input type="text" inputmode="decimal" id="nv-prat_' + l + '" value="' + esc(n["prat_" + l]) + '"></div></div>';
+      h += '<div class="fld"><span class="lbl">Observação (não entra na conta)</span><input type="text" id="nv-termos" placeholder="ex.: paga no fim do mês" value="' + esc(n.termos) + '"></div>';
+      h += cmHtml(null);
     }
     h += qtdTodos(Cp, true);
+    if (F.loja){
+      const pDe = l => F.loja === "__nova" ? cmCalc(F.cm[l] || {}) : (Cp.lojas.get(F.loja) || {preco:{}}).preco[l];
+      const cl = LIN.filter(l => { const p = pDe(l); return p && p.modo === "compra"; });
+      if (cl.length) h += '<p class="msg">' + cl.map(l => esc(S.linhas[l].nome)).join(", ") + ': esta loja compra, então conta como venda na entrega.</p><label class="chk"><input type="checkbox" id="f-pagou"' + (F.pagou ? " checked" : "") + '> A loja pagou na entrega</label>';
+    }
   } else if (T === "pagamento"){
     const dev = lv.filter(x => x.valor - x.pago > 0.004);
     h += '<div class="fld"><span class="lbl">Loja</span>' + (dev.length ? lojaChips(dev, F.loja) : '<p class="msg">Nenhuma loja com valor a receber.</p>') + "</div>";
@@ -760,8 +788,7 @@ function formHtml(){
     if (T === "ajuste"){ h += '<p class="msg">Use quando sair mercadoria de casa sem venda nem consumo registrado (contagem não bate, quebrou, estragou).</p>' + qtdTodos(Cp, true) + '<div class="fld"><span class="lbl">Motivo</span><input type="text" id="f-txt" value="' + esc(F.txt) + '"></div>'; }
     if (T === "preco"){
       h += '<div class="fld"><span class="lbl">Loja</span>' + lojaChips(lv.filter(x => x.status !== "negativa"), F.loja) + "</div>";
-      h += '<div class="fld"><span class="lbl">Produto</span><div class="seg">' + LIN.map(l => '<button type="button" data-linha="' + l + '" aria-pressed="' + (F.linha === l) + '">' + esc(S.linhas[l].nome) + "</button>").join("") + "</div></div>";
-      h += '<div class="grid2"><div class="fld"><span class="lbl">' + esc(quem()) + ' recebe</span><input type="text" inputmode="decimal" id="f-rec" value="' + esc(F.rec) + '"></div><div class="fld"><span class="lbl">Prateleira</span><input type="text" inputmode="decimal" id="f-prat" value="' + esc(F.prat) + '"></div></div>';
+      if (F.loja) h += cmHtml(l => (Cp.lojas.get(F.loja) || {preco:{}}).preco[l]);
     }
     if (T === "dia"){ h += '<div class="fld"><span class="lbl">Título do dia no relatório</span><input type="text" id="f-txt" value="' + esc(F.txt) + '"></div>'; }
   }
@@ -786,7 +813,7 @@ function buildEvents(){
       }
       if (!Object.keys(it).length) return [{id:novoId(), d, t:"conf", loja:F.loja, linha:F.linha}];
       const p = x.preco[F.linha];
-      if (!p || !p.rec) return fail("Essa loja não tem preço cadastrado para " + S.linhas[F.linha].nome + ". Use Mais… › Mudar preço.");
+      if (!p || !p.rec) return fail("Essa loja não tem preço cadastrado para " + S.linhas[F.linha].nome + ". Use Mais… › Mudar combinado.");
       const v = Object.values(it).reduce((s, n) => s + n * p.rec, 0);
       return [{id:novoId(), d, t:"venda", loja:F.loja, it, pu:{[F.linha]:p.rec}, v:r2(v), cont:F.modo === "cont"}];
     }
@@ -795,17 +822,26 @@ function buildEvents(){
       if (lojaId === "__nova"){
         const n = F.nova; if (!n.nome.trim()) return fail("Dê um nome à loja nova.");
         lojaId = n.nome.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "") + Date.now().toString(36).slice(-3);
-        const preco = {};
-        for (const l of LIN){ const rec = num(n["rec_" + l]), prat = num(n["prat_" + l]); if (rec > 0) preco[l] = {rec, prat:prat > 0 ? prat : null}; }
+        const ce = cmErro(); if (ce) return fail(ce);
+        const preco = cmPrecos();
         extra.push({id:novoId(), d, t:"loja", loja:lojaId, nome:n.nome.trim(), termos:n.termos.trim(), preco});
       }
       if (!lojaId) return fail("Escolha a loja.");
       const it = clean(); if (!Object.keys(it).length) return fail("Informe as quantidades.");
       const e1 = cabeEmCasa(it); if (e1) return fail(e1);
       const x = Cp.lojas.get(lojaId), precoDe = l => (x && x.preco[l]) || (extra[0] && extra[0].preco[l]);
-      for (const k in it) if (!precoDe(linDe(k))) return fail("Informe quanto " + quem() + " recebe pelo " + S.linhas[linDe(k)].nome + " nessa loja.");
+      for (const k in it) if (!precoDe(linDe(k))) return fail("Falta o combinado do " + S.linhas[linDe(k)].nome + " com essa loja (preencha acima ou use Mais… › Mudar combinado de uma loja).");
       const rep = !!(x && LIN.some(l => somaK(x.ent, l) > 0));
-      return extra.concat([{id:novoId(), d, t:"entrega", loja:lojaId, it, rep}]);
+      const cons = {}, cp = {}, pu = {};
+      for (const k in it){ const l = linDe(k), p = precoDe(l); if (p.modo === "compra"){ cp[k] = it[k]; pu[l] = p.rec; } else cons[k] = it[k]; }
+      const out = extra.slice();
+      if (Object.keys(cons).length) out.push({id:novoId(), d, t:"entrega", loja:lojaId, it:cons, rep});
+      if (Object.keys(cp).length){
+        const v = r2(Object.keys(cp).reduce((s, k) => s + cp[k] * pu[linDe(k)], 0));
+        out.push({id:novoId(), d, t:"compraloja", loja:lojaId, it:cp, pu, v});
+        if (F.pagou) out.push({id:novoId(), d, t:"pagamento", loja:lojaId, v});
+      }
+      return out;
     }
     case "pagamento": {
       if (!F.loja) return fail("Escolha a loja.");
@@ -852,9 +888,11 @@ function buildEvents(){
       return [{id:novoId(), d, t:"ajuste", it, obs:F.txt.trim()}];
     }
     case "preco": {
-      if (!F.loja || !F.linha) return fail("Escolha a loja e o produto.");
-      const rec = num(F.rec), prat = num(F.prat); if (!(rec > 0)) return fail("Informe quanto " + quem() + " recebe.");
-      return [{id:novoId(), d, t:"preco", loja:F.loja, linha:F.linha, rec:r2(rec), prat:prat > 0 ? r2(prat) : null}];
+      if (!F.loja) return fail("Escolha a loja.");
+      const ce = cmErro(); if (ce) return fail(ce);
+      const x = Cp.lojas.get(F.loja), novos = cmPrecos(), out = [];
+      for (const l in novos){ const p = novos[l], a = x.preco[l] || {}; if (a.modo === p.modo && a.rec === p.rec && a.prat === p.prat && a.pct === p.pct) continue; out.push(Object.assign({id:novoId(), d, t:"preco", loja:F.loja, linha:l}, p)); }
+      return out.length ? out : fail("Nada mudou no combinado dessa loja.");
     }
     case "dia": { const txt = F.txt.trim(); if (!txt) return fail("Escreva o título."); return [{id:novoId(), d, t:"dia", txt}]; }
   }
@@ -863,7 +901,7 @@ function buildEvents(){
 
 function resetForm(keepTipo){
   const t = F.tipo, s = F.sub;
-  Object.assign(F, {c:{}, loja:null, linha:null, modo:"cont", q:{}, v:"", txt:"", pend:false, st:"", porJean:true, rec:"", prat:"", nova:novaVazia()});
+  Object.assign(F, {c:{}, cm:{}, pagou:true, loja:null, linha:null, modo:"cont", q:{}, v:"", txt:"", pend:false, st:"", porJean:true, rec:"", prat:"", nova:novaVazia()});
   if (keepTipo){ F.tipo = t; F.sub = s; }
 }
 
@@ -939,6 +977,8 @@ function lerCampos(){
   if (g("f-avisar")) avisar = g("f-avisar").checked;
   for (const k of Object.keys(F.nova)) if (g("nv-" + k)) F.nova[k] = g("nv-" + k).value;
   dlg.querySelectorAll("[data-q]").forEach(inp => { F.q[inp.dataset.q] = inp.value; });
+  if (g("f-pagou")) F.pagou = g("f-pagou").checked;
+  dlg.querySelectorAll("[data-cm]").forEach(inp => { const [l, c] = inp.dataset.cm.split(":"); (F.cm[l] = F.cm[l] || {})[c] = inp.value; });
   dlg.querySelectorAll("[data-c]").forEach(inp => { F.c[inp.dataset.c] = inp.type === "checkbox" ? inp.checked : inp.value; });
 }
 
@@ -969,10 +1009,12 @@ function mountApp(){
     const ds = b.dataset;
     if (ds.act === "fechar"){ dlg.close ? dlg.close() : dlg.removeAttribute("open"); return; }
     if (ds.act === "cad"){ const r = salvarCadastro(); if (!r) return; erro = r; }
-    else if (ds.cad){ F.cad = ds.cad; F.c = {}; erro = ""; aviso = ""; }
+    else if (ds.cad){ F.cad = ds.cad; F.c = {}; F.cm = {}; erro = ""; aviso = ""; }
     else if (ds.cprod !== undefined){ F.c = {prod:ds.cprod}; erro = ""; aviso = ""; }
+    else if (ds.cmmodo){ const [l, m] = ds.cmmodo.split(":"); (F.cm[l] = F.cm[l] || {}).modo = m; erro = ""; }
+    else if (ds.irprod !== undefined){ F.tipo = "cad"; F.cad = "produto"; F.c = {}; F.cm = {}; erro = ""; aviso = ""; }
     else if (ds.tipo){ F.tipo = ds.tipo; resetForm(true); erro = ""; aviso = ""; }
-    else if (ds.loja !== undefined){ F.loja = ds.loja || null; F.linha = null; F.q = {}; F.v = ""; erro = ""; }
+    else if (ds.loja !== undefined){ F.cm = {}; F.loja = ds.loja || null; F.linha = null; F.q = {}; F.v = ""; erro = ""; }
     else if (ds.linha){ F.linha = ds.linha; F.q = {}; erro = ""; }
     else if (ds.modo){ F.modo = ds.modo; F.q = {}; }
     else if (ds.dec || ds.inc){
@@ -1003,7 +1045,9 @@ function mountApp(){
     else lerCampos();
   });
   dlg.addEventListener("input", ev => {
-    const t = ev.target; if (!t.dataset || !t.dataset.q) return;
+    const t = ev.target;
+    if (t.dataset && t.dataset.cm){ const [l, c] = t.dataset.cm.split(":"); (F.cm[l] = F.cm[l] || {})[c] = t.value; const r = dlg.querySelector("#cmr-" + l); if (r) r.innerHTML = cmRes(l); return; }
+    if (!t.dataset || !t.dataset.q) return;
     F.q[t.dataset.q] = t.value;
     if (t.dataset.reg != null){ const c = dlg.querySelector("#calc-" + t.dataset.q); if (c) c.textContent = calcTxt(+t.dataset.reg, Math.floor(num(t.value)) || 0); }
   });
@@ -1059,7 +1103,7 @@ function eventosVistoria(){
       }
       if (!Object.keys(it).length){ daLoja.push({id:novoId(), d, t:"conf", loja:x.id, linha:l}); continue; }
       const p = x.preco[l];
-      if (!p || !p.rec){ erros.push(x.nome + ": sem preço do " + S.linhas[l].nome + ". Cadastre em Registrar › Mais… › Mudar preço."); continue; }
+      if (!p || !p.rec){ erros.push(x.nome + ": sem preço do " + S.linhas[l].nome + ". Cadastre em Registrar › Mais… › Mudar combinado."); continue; }
       daLoja.push({id:novoId(), d, t:"venda", loja:x.id, it, pu:{[l]:p.rec}, v:r2(Object.values(it).reduce((s, n) => s + n * p.rec, 0)), cont:true});
     }
     for (const l of ls) for (const i of itensDe(l).filter(i => x.ent[i.k] > 0)){
@@ -1173,6 +1217,45 @@ mountApp(); drawApp();
 const numTxt = v => v == null || v === "" ? "" : String(v).replace(".", ",");
 const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "");
 const hojeBR = () => { const t = new Date(), p = n => String(n).padStart(2, "0"); return p(t.getDate()) + "/" + p(t.getMonth() + 1) + "/" + t.getFullYear(); };
+
+// combinado com a loja, por produto, em 3 jeitos: a loja compra; tira % da prateleira; põe % no meu preço
+function cmDe(p){   // preço guardado -> campos do formulário
+  if (!p || !p.rec) return {modo:"prat", rec:"", prat:"", pct:""};
+  if (p.modo) return {modo:p.modo, rec:numTxt(p.rec), prat:numTxt(p.prat), pct:numTxt(p.pct)};
+  if (p.prat) return {modo:"prat", rec:numTxt(p.rec), prat:numTxt(p.prat), pct:numTxt(r2(100 * (1 - p.rec / p.prat)))};
+  return {modo:"acresc", rec:numTxt(p.rec), prat:"", pct:""};
+}
+function cmCalc(v){   // campos -> {modo, pct, rec, prat}; null se faltar algo
+  const pct = num(v.pct);
+  if (v.modo === "compra"){ const rec = num(v.rec); return rec > 0 ? {modo:"compra", rec:r2(rec), prat:null} : null; }
+  if (v.modo === "prat"){ const P = num(v.prat); return P > 0 && pct >= 0 && pct < 100 ? {modo:"prat", pct:r2(pct), prat:r2(P), rec:r2(P * (1 - pct / 100))} : null; }
+  const R = num(v.rec); return R > 0 && pct >= 0 ? {modo:"acresc", pct:r2(pct), rec:r2(R), prat:r2(R * (1 + pct / 100))} : null;
+}
+function cmRes(l){ const c = cmCalc(F.cm[l] || {}); return c ? E.cap(E.combDesc(S, c)) + "." : "Preencha para ver a conta."; }
+function cmPrecos(){ const o = {}; for (const l of LIN){ const c = cmCalc(F.cm[l] || {}); if (c) o[l] = c; } return o; }
+function cmErro(){
+  for (const l of LIN){
+    const v = F.cm[l]; if (!v) continue;
+    const campos = v.modo === "compra" ? ["rec"] : v.modo === "prat" ? ["prat", "pct"] : ["rec", "pct"];
+    if (!campos.some(c => String(v[c] == null ? "" : v[c]).trim() !== "")) continue;
+    if (!cmCalc(v)) return S.linhas[l].nome + ": complete o combinado (" + (v.modo === "compra" ? "preço que a loja paga" : v.modo === "prat" ? "prateleira e % da loja, abaixo de 100" : "seu preço e % da loja") + ").";
+  }
+  return null;
+}
+function cmIn(l, c, rot){ return '<div class="fld"><span class="lbl">' + rot + '</span><input type="text" inputmode="decimal" data-cm="' + l + ":" + c + '" value="' + esc(F.cm[l][c] == null ? "" : F.cm[l][c]) + '"></div>'; }
+function cmHtml(atual){
+  if (!LIN.length) return '<p class="msg">Cadastre um produto antes de combinar preços com a loja.</p>';
+  const CM = [["prat", "Loja tira % da prateleira"], ["acresc", "Loja põe % no meu preço"], ["compra", "Loja compra"]];
+  let h = '<div class="fld"><span class="lbl">Combinado com a loja, por produto</span><p class="msg">Deixe em branco o produto que essa loja não vai receber.</p></div>';
+  for (const l of LIN){
+    if (!F.cm[l]) F.cm[l] = cmDe(atual ? atual(l) : null);
+    const v = F.cm[l];
+    h += '<div class="cmbox"><b>' + esc(S.linhas[l].nome) + '</b><div class="seg">' + CM.map(([k, t]) => '<button type="button" data-cmmodo="' + l + ":" + k + '" aria-pressed="' + (v.modo === k) + '">' + t + "</button>").join("") + "</div>" +
+      '<div class="grid2">' + (v.modo === "compra" ? cmIn(l, "rec", "Preço que a loja paga (R$)") + "<div></div>" : v.modo === "prat" ? cmIn(l, "prat", "Prateleira (R$)") + cmIn(l, "pct", "Loja fica com (%)") : cmIn(l, "rec", "Meu preço (R$)") + cmIn(l, "pct", "Loja acrescenta (%)")) + "</div>" +
+      '<p class="calc" id="cmr-' + l + '">' + cmRes(l) + "</p></div>";
+  }
+  return h;
+}
 function cadHtml(){
   const CADS = [["produto", "Produto e sabores"], ["mercado", "Mercado novo"], ["painel", "Dados do painel"]];
   const c = F.c;
@@ -1184,11 +1267,10 @@ function cadHtml(){
     if (c.titulo == null) Object.assign(c, {titulo:S.cfg.titulo, local:S.cfg.local, dono:S.cfg.dono, parceiro:S.cfg.parceiro, rodape:S.cfg.rodape, taxa:numTxt(r2((S.taxaLoja || 0) * 100))});
     h += fi("titulo", "Título do painel", {ph:"ex.: Estoque Geleias"}) + fi("local", "Linha pequena acima do título", {ph:"ex.: Feira da Vila · revenda"}) +
       par(fi("dono", "Quem revende", {ph:"seu nome"}), fi("parceiro", "Quem fornece", {ph:"nome do produtor"})) +
-      fi("taxa", "Quanto da prateleira fica com a loja (%)", {dec:1, ph:"ex.: 30"}) + fi("rodape", "Texto do rodapé");
+      fi("rodape", "Texto do rodapé");
   } else if (F.cad === "mercado"){
-    h += fi("nome", "Nome do mercado") + fi("termos", "Combinado com a loja", {ph:"ex.: paga no fim do mês"});
-    for (const l of LIN) h += par(fi("rec_" + l, esc(S.linhas[l].nome) + ": " + esc(quem()) + " recebe", {dec:1}), fi("prat_" + l, "Prateleira", {dec:1}));
-    h += '<p class="msg">O mercado fica em “A visitar” até a primeira entrega (Repus / entreguei).</p>';
+    h += fi("nome", "Nome do mercado") + fi("termos", "Observação (não entra na conta)", {ph:"ex.: paga no fim do mês"}) + cmHtml(null);
+    h += '<p class="msg">O mercado fica em “A visitar” até a primeira entrega (Repus / entreguei). Para mudar o combinado de um mercado que já existe, use Mais… › Mudar combinado de uma loja.</p>';
   } else {
     const p = c.prod && S.linhas[c.prod] ? S.linhas[c.prod] : null;
     if (c.nome == null){
@@ -1214,14 +1296,13 @@ function salvarCadastro(){
   let abrir;
   if (F.cad === "painel"){
     Object.assign(S2.cfg, {titulo:txt("titulo") || "Estoque", local:txt("local"), dono:txt("dono"), parceiro:txt("parceiro"), rodape:txt("rodape")});
-    S2.taxaLoja = Math.min(1, r2(din("taxa") / 100));
     abrir = {cad:LIN.length ? "painel" : "produto", aviso:"Dados do painel salvos." + (LIN.length ? "" : " Agora cadastre o primeiro produto.")};
   } else if (F.cad === "mercado"){
     const nome = txt("nome"); if (!nome) return "Dê um nome ao mercado.";
     const usados = new Set(E.calc(S).lojas.keys()), b = slug(nome) || "loja";
     let id = b; for (let i = 2; usados.has(id); i++) id = b + i;
-    const preco = {};
-    for (const l of LIN){ const rec = num(c["rec_" + l]), prat = num(c["prat_" + l]); if (rec > 0) preco[l] = {rec:r2(rec), prat:prat > 0 ? r2(prat) : null}; }
+    const ce = cmErro(); if (ce) return ce;
+    const preco = cmPrecos();
     S2.lojas.push({id, nome, termos:txt("termos"), preco});
     abrir = {cad:"mercado", aviso:"Mercado “" + nome + "” cadastrado."};
   } else {
